@@ -43,6 +43,7 @@ const processPreviewImages = {
 const originalCards = galleryTrack
     ? [...galleryTrack.querySelectorAll("button.work-image[data-project-id]")]
     : [];
+const masterPreviewVideo = galleryTrack?.querySelector('[data-project-id="project-07"] .work-image-preview-video');
 let hoveredProjectCard = null;
 let gridTitlePositionFrame = 0;
 let draggedGallery = null;
@@ -109,6 +110,7 @@ if (galleryTrack && originalCards.length) {
             const copy = card.cloneNode(true);
             copy.classList.add("loop-copy");
             copy.dataset.projectImageIndex = String(repeat + 1);
+            copy.querySelector(".work-image-preview-video")?.remove();
             const image = copy.querySelector("img");
             const processImage = processPreviewImages[copy.dataset.projectId]?.[repeat + 1];
             if (image && processImage) image.src = processImage;
@@ -134,6 +136,15 @@ const setProcessPreviewImages = (view) => {
             image.alt = card.dataset.coverImageAlt || "";
         }
     });
+};
+
+const setMasterPreviewPlayback = (view = document.body.dataset.view) => {
+    if (!masterPreviewVideo) return;
+    if (view === "overview" && !document.hidden) {
+        masterPreviewVideo.play().catch(() => {});
+    } else {
+        masterPreviewVideo.pause();
+    }
 };
 
 const resetScrollMotion = () => {
@@ -377,6 +388,7 @@ const setView = (view) => {
     resetOverviewTransform();
     document.body.dataset.view = view;
     setProcessPreviewImages(view);
+    setMasterPreviewPlayback(view);
     updateProcessInstruction(view);
     layoutButtons.forEach((button) => {
         const isSelected = button.dataset.viewChoice === view;
@@ -476,6 +488,8 @@ if (requestedView === "overview" || requestedView === "scroll") {
         button.setAttribute("aria-pressed", String(isSelected));
     });
 }
+setMasterPreviewPlayback();
+document.addEventListener("visibilitychange", () => setMasterPreviewPlayback());
 updateProcessInstruction(document.body.dataset.view);
 
 window.addEventListener("resize", () => {
