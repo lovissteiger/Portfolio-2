@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Projektansicht — Lovis Steiger Portfolio." />
+    <title>Projekt — Lovis Steiger</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="project-detail-page">
+    <div class="site-cursor is-hidden" aria-hidden="true"></div>
+    <header class="project-nav">
+        <a role="link" tabindex="0" data-destination="info.html">INFO</a>
+        <a class="project-work-link" role="link" tabindex="0" data-destination="index.html?view=overview#work">WORK</a>
+        <a role="link" tabindex="0" data-destination="https://www.instagram.com/lovissteiger/" data-new-tab="true">SOCIALS</a>
+    </header>
+
+    <main>
+        <section class="project-hero" aria-label="Projekt Titelbild">
+            <figure class="project-cover-frame">
+                <img class="project-cover" data-project-cover alt="Titelbild des Projekts" />
+            </figure>
+        </section>
+        <section class="project-gallery" id="project-gallery" data-project-gallery aria-label="Projektbilder"></section>
+        <section class="project-description" data-project-description aria-label="About this project"></section>
+    </main>
+
+    <script src="project.js"></script>
+    <script src="cursor.js"></script>
+    <script src="navigation.js"></script>
+</body>
+</html>
