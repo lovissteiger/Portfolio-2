@@ -1,8 +1,9 @@
 const params = new URLSearchParams(window.location.search);
 const projectId = params.get("id") || "project-01";
 const projectNumber = Math.max(1, Number(projectId.replace("project-", "")) || 1);
-const day24Images = ["01", "02", "05", "03", "06", "07", "09", "08", "12"]
-    .map((image) => `images/24h-${image}.jpg`);
+const day24Images = ["01", "05", "02", "03", "06", "07", "09", "08", "12"]
+    .map((image) => `images/24h-${image}.jpg`)
+    .concat("images/24h-spread-701.jpg");
 const day24ProcessImages = [
     { src: "images/24h-process/01-fotografie-skizzen.jpg", alt: "Fotografie-Skizzen für die Szenen und Raumaufteilung." },
     { src: "images/24h-process/02-uhr-analog.jpg", alt: "Analoge Armbanduhr als Zeitmotiv." },
@@ -37,21 +38,10 @@ const blickwechselProcessImages = [
     { src: "images/blickwechsel-process/15-blickwechsel-komposition.jpg", alt: "Späte Blickwechsel Komposition aus Pflanzenfragmenten und Typografie." }
 ];
 const hkxpProcessImages = [
-    { src: "images/hkxp-process/01-typo-test.jpg", alt: "Erste typografische Probe mit übergrossen Buchstaben und Schriftlinien." },
-    { src: "images/hkxp-process/02-typo-test.jpg", alt: "Weitere Probe mit vergrösserten Buchstaben im Linienraster." },
-    { src: "images/hkxp-process/03-system-word.jpg", alt: "Schriftprobe, die das Wort System mit den Schriftlinien verbindet." },
-    { src: "images/hkxp-process/04-letterforms-grid.jpg", alt: "Schwarz-weisse Buchstabenformen in einem modularen Raster." },
-    { src: "images/hkxp-process/05-scale-and-grid.jpg", alt: "Überlagerte Buchstabenformen und vertikale Rasterlinien." },
-    { src: "images/hkxp-process/06-block-letterforms.jpg", alt: "Erste Kombination aus blockhaften Buchstabenformen und Raster." },
-    { src: "images/hkxp-process/07-letterform-variation.jpg", alt: "Variante blockhafter Typografie mit feinerem Raster." },
-    { src: "images/hkxp-process/08-red-accent.jpg", alt: "Farbvariante mit einem roten Buchstaben in der schwarz-weissen Form." },
-    { src: "images/hkxp-process/09-red-ground.jpg", alt: "Reduzierte Buchstabenformen auf rotem Grund." },
-    { src: "images/hkxp-process/10-baseline-system.jpg", alt: "Schriftlinien mit Oberlinie, x-Linie, Grundlinie und Unterlinie." },
-    { src: "images/hkxp-process/11-copy-in-grid.jpg", alt: "Textentwurf im typografischen Raster." },
-    { src: "images/hkxp-process/12-red-system-layout.jpg", alt: "Anwendung des typografischen Rasters mit erklärendem Text auf Rot." },
-    { src: "images/hkxp-process/13-type-proportions.jpg", alt: "Text über Schriftklassifikation und Linienproportionen im Raster." },
-    { src: "images/hkxp-process/14-overprint-study.jpg", alt: "Überlagerung eines roten Balkens und grosser Buchstabenformen." },
-    { src: "images/hkxp-process/15-typographic-system.jpg", alt: "Ausgearbeiteter Entwurf zum typografischen System mit Titel und Erläuterungen." }
+    { src: "images/hkxp/repro-666.jpeg", alt: "Fotografie einer aufgeschlagenen Doppelseite des HKXP-Hefts." },
+    { src: "images/hkxp/repro-663.jpeg", alt: "Fotografie einer typografischen Doppelseite im gedruckten HKXP-Heft." },
+    { src: "images/hkxp/repro-668.jpeg", alt: "Fotografie einer weiteren Doppelseite des gedruckten HKXP-Hefts." },
+    { src: "images/hkxp/hkxp-spread-700.jpg", alt: "Fotografie der roten Doppelseite im aufgeschlagenen HKXP-Heft." }
 ];
 const londonProcessImages = [
     { src: "images/london-process/01-field-sketches.jpg", alt: "Skizzierte Porträts und Beobachtungen aus den Corner Shops neben ersten Fotografien." },
@@ -168,28 +158,30 @@ const schnittundformProcessImages = [
 ];
 const cornerShopImages = [
     "repro-550.jpeg", "repro-554.jpeg", "repro-599.jpeg", "repro-555.jpeg", "repro-602.jpeg",
-    "repro-603.jpeg", "repro-581.jpeg", "repro-609.jpeg", "repro-601.jpeg"
+    "repro-603.jpeg", "repro-581.jpeg", "repro-609.jpeg", "repro-601.jpeg", "london-spread-105-106.jpg"
 ].map((image) => `images/just-around-the-corner/${image}`);
 const bookImages = [
     "images/buecher/repro-566.jpeg",
     "images/buecher/repro-567.jpeg",
-    "images/buecher/repro-670.jpeg"
+    "images/buecher/repro-670.jpeg",
+    "images/just-around-the-corner/london-spread-105-106.jpg",
+    "images/paris-autopsie/paris-spread-699.jpg",
+    "images/hkxp/hkxp-spread-700.jpg",
+    "images/24h-spread-701.jpg",
+    "images/buecher/repro-704.jpg",
+    "images/buecher/repro-705.jpg"
 ];
 const hkxpImages = [
     "images/hkxp/repro-666.jpeg",
-    "images/hkxp/typography-layout-01.jpg",
     "images/hkxp/repro-663.jpeg",
-    "images/hkxp/typography-layout-02.jpg",
-    "images/hkxp/typography-layout-07.jpg",
     "images/hkxp/repro-668.jpeg",
-    "images/hkxp/typography-layout-08.jpg",
-    "images/hkxp/typography-layout-09.jpg",
-    "images/hkxp/typography-layout-06.jpg"
+    "images/hkxp/hkxp-spread-700.jpg"
 ];
 const parisAutopsieImages = [
     "repro-545.jpeg", "repro-624.jpeg", "repro-546.jpeg", "repro-617.jpeg", "repro-626.jpeg",
     "repro-548.jpeg", "repro-625.jpeg", "repro-635.jpeg", "repro-634.jpeg"
-].map((image) => `images/paris-autopsie/${image}`);
+].map((image) => `images/paris-autopsie/${image}`)
+    .concat("images/paris-autopsie/paris-spread-699.jpg");
 const newspaperImages = ["images/zeitung/repro-562.jpeg"];
 const newspaperSpreads = [
     "images/zeitung/spreads/blickwechsel-01.jpg",
@@ -204,14 +196,12 @@ const honImages = [
     "images/hon/font-design-2025-glyphs.jpg"
 ];
 const schnittundformImages = [
-    "images/schnittundform/logo-symbol.jpg",
-    "images/schnittundform/einladung.jpg",
-    "images/schnittundform/logo-front.jpg",
-    "images/schnittundform/rechnung.jpg",
-    "images/schnittundform/logo-varianten.jpg",
-    "images/schnittundform/kontaktdaten.jpg",
-    "images/schnittundform/quittung.jpg",
-    "images/schnittundform/logo-druck.jpg"
+    "images/schnittundform/repro-707.jpg",
+    "images/schnittundform/repro-711.jpg",
+    "images/schnittundform/repro-713.jpg",
+    "images/schnittundform/repro-718.jpg",
+    "images/schnittundform/repro-720.jpg",
+    "images/schnittundform/repro-721.jpg"
 ];
 const projectCatalog = [
     {
@@ -232,7 +222,15 @@ const projectCatalog = [
             "Twenty-eight graphic design students, one city: twenty each focused on a single corner shop, while the other eight were asked to visit every corner shop and briefly document what happened there. Each person experienced London in their own way, through different conversations, sounds and sights. At the heart of the project is an image sequence that runs throughout the book. Arranged chronologically, it traces a long street, bringing every corner shop into view. As they turn the pages, readers are invited to step into the streets of London themselves."
         ]
     },
-    { id: "project-03", title: "Bücher", shortTitle: "BOOKS", images: bookImages },
+    {
+        id: "project-03",
+        title: "Bücher",
+        shortTitle: "BOOKS",
+        images: bookImages,
+        description: [
+            "Alongside exploring different areas of design, I learned the craft of bookbinding and hand-bound all of my layout books. I have also made several other books. Combining digital design with analogue processes is important to me and brings an engaging contrast to my work."
+        ]
+    },
     {
         id: "project-04",
         title: "HKXP",
@@ -258,6 +256,7 @@ const projectCatalog = [
         images: newspaperImages,
         spreads: newspaperSpreads,
         media: {
+            photo: "images/zeitung/media/blickwechsel-plakat-im-schaukasten.jpg",
             poster: "images/zeitung/media/blickwechsel-plakatentwurf.jpg",
             video: "images/zeitung/media/blickwechsel-screen-gun.mp4"
         },
@@ -310,6 +309,7 @@ const projectTitle = currentProject.title;
 const gallery = document.querySelector("[data-project-gallery]");
 const descriptionTarget = document.querySelector("[data-project-description]");
 const workLink = document.querySelector(".project-work-link");
+const processLink = document.querySelector(".project-process-link");
 const processFlow = document.body.classList.contains("process-flow-page");
 const requestedImage = Math.max(0, Number.parseInt(params.get("image") || "0", 10) || 0);
 const columnCount = () => window.matchMedia("(max-width: 420px)").matches
@@ -323,6 +323,13 @@ if (workLink) {
     destination.searchParams.set("view", processFlow ? "scroll" : "overview");
     if (!processFlow) destination.hash = "work";
     workLink.dataset.destination = destination.href;
+}
+
+if (processLink) {
+    const destination = new URL("process-flow.html", window.location.href);
+    destination.searchParams.set("id", currentProject.id);
+    destination.searchParams.set("image", "0");
+    processLink.dataset.destination = destination.href;
 }
 
 if (!processFlow) {
@@ -391,6 +398,14 @@ if (!processFlow) {
             poster.alt = "Plakatentwurf";
             poster.loading = "lazy";
             appendMediaStep(poster);
+        }
+
+        if (currentProject.media.photo) {
+            const photo = document.createElement("img");
+            photo.src = currentProject.media.photo;
+            photo.alt = "Blickwechsel-Plakat in einem Schaukasten an einer Hausfassade.";
+            photo.loading = "lazy";
+            appendMediaStep(photo);
         }
 
         if (currentProject.media.videos?.length) {
@@ -495,9 +510,12 @@ if (!processFlow) {
         section.dataset.projectId = project.id;
         section.setAttribute("aria-label", `${String(index + 1).padStart(2, "0")}: ${project.shortTitle}`);
 
-        const note = document.createElement("p");
+        const note = document.createElement("a");
         note.className = "process-project-note";
         note.textContent = `${String(index + 1).padStart(2, "0")}  ·  ${project.shortTitle}`;
+        const projectDestination = new URL("project.html", window.location.href);
+        projectDestination.searchParams.set("id", project.id);
+        note.href = projectDestination.href;
         section.append(note);
 
         const allProcessItems = project.id === "project-01"

@@ -27,13 +27,14 @@ const galleryTrack = document.querySelector(".gallery-track");
 const galleryArea = document.querySelector(".gallery-area");
 const gridProjectTitle = document.querySelector(".grid-project-title");
 const processInstruction = document.querySelector(".process-instruction");
+const touchPhoneQuery = window.matchMedia("(max-width: 760px) and (hover: none) and (pointer: coarse)");
 const gridProjectTitleText = gridProjectTitle?.querySelector("span");
 const projectTitles = ["24H", "LONDON", "BOOKS", "HKXP", "PARIS", "BLICKWECHSEL", "MASTER", "TYPO", "SCHNITTUNDFORM"];
 const processPreviewImages = {
     "project-01": ["images/24h-process/01-fotografie-skizzen.jpg", "images/24h-process/02-uhr-analog.jpg", "images/24h-process/03-uhr-1232.jpg"],
     "project-02": ["images/london-process/01-field-sketches.jpg", "images/london-process/02-portraits-and-studies.jpg", "images/london-process/03-first-street-panorama.jpg"],
     "project-03": ["images/buecher/repro-566.jpeg", "images/buecher/repro-567.jpeg", "images/buecher/repro-670.jpeg"],
-    "project-04": ["images/hkxp-process/01-typo-test.jpg", "images/hkxp-process/02-typo-test.jpg", "images/hkxp-process/03-system-word.jpg"],
+    "project-04": ["images/hkxp/repro-666.jpeg", "images/hkxp/repro-663.jpeg", "images/hkxp/repro-668.jpeg"],
     "project-05": ["images/paris-process/01-autopsie-paris-titel.jpg", "images/paris-process/02-abfallobjekte-skizzen.jpg", "images/paris-process/03-abfall-im-strassenraum.jpg"],
     "project-06": ["images/blickwechsel-process/01-pflanzenform.jpg", "images/blickwechsel-process/02-waffen-silhouetten.jpg", "images/blickwechsel-process/03-formstudien.jpg"],
     "project-07": ["images/master-process/01-komp-3.jpg", "images/master-process/02-komp-9.jpg", "images/master-process/03-komp-8.jpg"],
@@ -74,7 +75,15 @@ const positionProcessInstruction = (x, y) => {
 const updateProcessInstruction = (view) => {
     window.clearTimeout(processInstructionTimer);
     if (!processInstruction) return;
+    if (touchPhoneQuery.matches) {
+        processInstruction.textContent = "Tap a project to explore its process";
+        processInstruction.classList.toggle("is-hidden", view !== "scroll");
+        processInstruction.setAttribute("aria-hidden", String(view !== "scroll"));
+        return;
+    }
+    processInstruction.textContent = "click anywhere and scroll";
     processInstruction.classList.toggle("is-hidden", view !== "scroll");
+    processInstruction.setAttribute("aria-hidden", String(view !== "scroll"));
     if (view === "scroll") {
         positionProcessInstruction(processPointerX, processPointerY);
         processInstructionTimer = window.setTimeout(() => {
@@ -150,6 +159,19 @@ const setMasterPreviewPlayback = (view = document.body.dataset.view) => {
 const resetScrollMotion = () => {
     if (!galleryTrack || document.body.dataset.view !== "scroll") return;
     const cards = [...galleryTrack.querySelectorAll(".work-image")];
+    if (touchPhoneQuery.matches) {
+        cards.forEach((card) => {
+            card.style.removeProperty("translate");
+            card.style.removeProperty("scale");
+            card.style.removeProperty("left");
+            card.style.removeProperty("top");
+        });
+        motionStates = [];
+        previousFrame = 0;
+        processZoom = 1;
+        processZoomTarget = 1;
+        return;
+    }
     const occupied = [];
     motionStates = cards.map((card, index) => {
         card.style.removeProperty("translate");
@@ -214,7 +236,7 @@ const clearScrollMotion = () => {
 };
 
 const animateFloatingCards = (now) => {
-    if (document.body.dataset.view === "scroll" && galleryTrack) {
+    if (document.body.dataset.view === "scroll" && galleryTrack && !touchPhoneQuery.matches) {
         if (!motionStates.length) resetScrollMotion();
         const deltaTime = previousFrame ? Math.min((now - previousFrame) / 1000, .045) : 0;
         processZoom += (processZoomTarget - processZoom) * Math.min(1, deltaTime * 4.2);
@@ -268,6 +290,7 @@ const animateFloatingCards = (now) => {
         });
         previousFrame = now;
     } else {
+        if (touchPhoneQuery.matches && motionStates.length) clearScrollMotion();
         previousFrame = 0;
     }
     window.requestAnimationFrame(animateFloatingCards);
@@ -494,6 +517,9 @@ updateProcessInstruction(document.body.dataset.view);
 
 window.addEventListener("resize", () => {
     updateGridProjectTitlePosition();
+    if (touchPhoneQuery.matches || processInstruction?.textContent !== "click anywhere and scroll") {
+        updateProcessInstruction(document.body.dataset.view);
+    }
     if (document.body.dataset.view === "scroll") window.requestAnimationFrame(resetScrollMotion);
 });
 
