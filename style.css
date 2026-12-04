@@ -81,9 +81,9 @@ a { color: inherit; font: inherit; }
 }
 
 .site-nav a { width: fit-content; text-decoration: none; }
-.site-nav a:first-child { text-decoration: underline #54b8e8 2px; text-underline-offset: 3px; }
+.site-nav > a:first-child { text-decoration: underline #54b8e8 2px; text-underline-offset: 3px; }
 .site-nav .nav-work { justify-self: center; }
-.site-nav a:last-child { justify-self: end; }
+.site-nav .contact-menu { justify-self: end; }
 .site-nav a:hover { opacity: .5; }
 
 .view-switch {
@@ -475,6 +475,7 @@ body[data-view="scroll"] .work-image {
     cursor: url("images/cursor-neon-crosshair.svg") 12 12, crosshair;
     will-change: translate, scale;
 }
+body[data-view="scroll"] .work-image:hover { z-index: 10; }
 body[data-view="scroll"] .work-image img {
     display: block;
     width: 100%;
@@ -515,7 +516,7 @@ body[data-view="scroll"] .portfolio-screen {
     backdrop-filter: blur(10px);
     transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
-.site-nav a:first-child { color: inherit; border-color: rgb(23 23 20 / 13%); text-decoration: none; }
+.site-nav > a:first-child { color: inherit; border-color: rgb(23 23 20 / 13%); text-decoration: none; }
 .site-nav a:hover { transform: translateY(-2px); border-color: var(--accent); background: #fff; opacity: 1; }
 
 .work-image {
@@ -650,6 +651,49 @@ body.info-page .info-description {
 }
 .project-nav a:nth-child(2) { justify-self: center; }
 .project-nav a:last-child { justify-self: end; }
+.site-nav .contact-menu,
+.project-nav .contact-menu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-self: end;
+    pointer-events: auto;
+}
+.contact-menu .contact-social-link {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 12px);
+    right: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    white-space: nowrap;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+.contact-menu::after {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    height: 12px;
+    content: "";
+}
+.contact-menu:hover .contact-social-link,
+.contact-menu:focus-within .contact-social-link {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.contact-menu.is-dismissed .contact-social-link {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+}
 .process-flow-page .project-nav a {
     color: #fff;
     border-color: rgb(255 255 255 / 24%);
@@ -789,6 +833,19 @@ body.info-page .info-description {
 .project-image-frame video { display: block; width: 100%; height: auto; object-fit: contain; background: #000; }
 .project-image-step.is-spread { grid-column: 1 / -1; }
 .project-image-frame .project-spread-composite { width: 100%; }
+.project-gallery--master .project-image-step.master-feature-media .project-image-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(480px, 60vh, 620px);
+}
+.project-gallery--master .project-image-step.master-feature-media img,
+.project-gallery--master .project-image-step.master-feature-media video {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
 body.project-detail-page.has-project-description .project-gallery { padding-bottom: 0; }
 .project-description {
     width: min(calc(100% - clamp(48px, 12vw, 220px)), 1720px);
@@ -815,6 +872,10 @@ body.project-detail-page:not(.process-flow-page) .project-image-step.is-full-wid
     max-width: none;
     margin: 0;
 }
+.project-gallery--newspaper .project-image-step.is-opening-photo { grid-column: span 1; }
+.project-gallery--newspaper .project-image-frame > img,
+.project-gallery--newspaper .project-image-frame > video { background: transparent; }
+.project-gallery--newspaper .project-image-step.is-centered-video { grid-column: 1 / -1; }
 .project-gallery--newspaper .project-image-step:not(.is-spread) .project-image-frame {
     display: flex;
     align-items: center;
@@ -827,6 +888,22 @@ body.project-detail-page:not(.process-flow-page) .project-image-step.is-full-wid
     height: 100%;
     max-width: 100%;
     object-fit: contain;
+}
+.project-gallery--newspaper .project-image-step.is-opening-photo .project-image-frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.38;
+    overflow: hidden;
+}
+.project-gallery--newspaper .project-image-step.is-opening-photo .project-image-frame > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
 }
 .process-flow-page { min-height: 100vh; overflow-x: clip; background: #000; }
 .process-flow-page main { padding-top: 72px; background: #000; }
@@ -1245,12 +1322,32 @@ body[data-view="scroll"] .work-image {
         display: block;
         height: auto;
     }
+    .project-gallery--master .project-image-step.master-feature-media .project-image-frame { height: auto; }
+    .project-gallery--master .project-image-step.master-feature-media img,
+    .project-gallery--master .project-image-step.master-feature-media video {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
     .project-gallery--newspaper .project-image-step:not(.is-spread) .project-image-frame > img,
     .project-gallery--newspaper .project-image-step:not(.is-spread) .project-image-frame > video {
         width: 100%;
         height: auto;
         max-width: 100%;
         object-fit: contain;
+    }
+    .project-gallery--newspaper .project-image-step.is-opening-photo .project-image-frame {
+        position: relative;
+        height: auto;
+        aspect-ratio: 1.38;
+    }
+    .project-gallery--newspaper .project-image-step.is-opening-photo .project-image-frame > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
     }
     .project-description {
         width: calc(100% - 32px);

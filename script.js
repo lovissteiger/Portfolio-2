@@ -216,6 +216,7 @@ const resetScrollMotion = () => {
             driftVx: vx,
             driftVy: vy,
             scattering: false,
+            hoverScale: 1,
             phase: index * .73 + Math.random() * 2
         };
     });
@@ -261,7 +262,9 @@ const animateFloatingCards = (now) => {
 
             let centerX = viewportCenterX + (state.card.offsetLeft + width / 2 + state.x - viewportCenterX) * processZoom;
             let centerY = viewportCenterY + (state.card.offsetTop + height / 2 + state.y - viewportCenterY) * processZoom;
-            const scale = (.88 + .2 * (.5 + .5 * Math.sin(now / 1850 + state.phase))) * processZoom;
+            const hoverTarget = state.card.matches(":hover") ? 1.2 : 1;
+            state.hoverScale += (hoverTarget - state.hoverScale) * Math.min(1, deltaTime * 8);
+            const scale = (.88 + .2 * (.5 + .5 * Math.sin(now / 1850 + state.phase))) * processZoom * state.hoverScale;
             if (centerX - width * scale / 2 < 0) {
                 const correction = width * scale / 2 - centerX;
                 state.x += correction / processZoom;

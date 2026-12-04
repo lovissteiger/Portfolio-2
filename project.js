@@ -189,7 +189,10 @@ const newspaperSpreads = [
     "images/zeitung/spreads/blickwechsel-03.jpg",
     "images/zeitung/spreads/blickwechsel-04.jpg"
 ];
-const masterProjectImages = ["images/master/ausstellungsplakat.jpg"];
+const masterProjectImages = [
+    "images/master/ausstellungsplakat.jpg",
+    "images/master/hslu-wettbewerb-plakat-im-schaukasten.jpg"
+];
 const honImages = [
     "images/hon/hon-type-specimen.jpg",
     "images/hon/font-design-2025-display.jpg",
@@ -256,6 +259,16 @@ const projectCatalog = [
         images: newspaperImages,
         spreads: newspaperSpreads,
         media: {
+            openingPhotos: [
+                {
+                    src: "images/zeitung/media/blickwechsel-plakatfoto-schwarz.jpg",
+                    alt: "Person hält das schwarz-weisse Blickwechsel-Plakat."
+                },
+                {
+                    src: "images/zeitung/media/blickwechsel-plakatfoto-pflanzen.jpg",
+                    alt: "Person hält das Blickwechsel-Plakat mit Pflanzenmotiv."
+                }
+            ],
             photo: "images/zeitung/media/blickwechsel-plakat-im-schaukasten.jpg",
             poster: "images/zeitung/media/blickwechsel-plakatentwurf.jpg",
             video: "images/zeitung/media/blickwechsel-screen-gun.mp4"
@@ -275,7 +288,7 @@ const projectCatalog = [
             ]
         },
         description: [
-            "A competition design for the FMS Lucerne graduation concert. The slogan “MASTER ABSCHLUSSKONZERTE” is pushed forward like a bass note, then pulled back, echoing the movement of sound. A green bass-inspired form accompanies the scene, shifting and swelling in rhythm with the music. The objects move like a speaker membrane, adding energy and momentum to the composition. Together, the typography and motion create a dynamic visual identity for the concert."
+            "The poster was designed as an entry for a competition organized by HSLU for its music graduation concert. The slogan “MASTER ABSCHLUSSKONZERTE” is pushed forward like a bass note, then pulled back, echoing the movement of sound. A green bass-inspired form accompanies the scene, shifting and swelling in rhythm with the music. The objects move like a speaker membrane, adding energy and momentum to the composition. Together, the typography and motion create a dynamic visual identity for the concert."
         ]
     },
     {
@@ -334,6 +347,7 @@ if (processLink) {
 
 if (!processFlow) {
     if (currentProject.id === "project-06") gallery?.classList.add("project-gallery--newspaper");
+    if (currentProject.id === "project-07") gallery?.classList.add("project-gallery--master");
 
     const cover = document.querySelector("[data-project-cover]");
     const hero = cover?.closest(".project-hero");
@@ -347,11 +361,14 @@ if (!processFlow) {
 
     const galleryItems = currentProject.spreads || projectImages.slice(1);
     const galleryImageCount = galleryItems.length;
-    const makeFinalImageWide = [1, 3].includes(galleryImageCount % 5);
+    const makeFinalImageWide = currentProject.id === "project-07"
+        ? false
+        : [1, 3].includes(galleryImageCount % 5);
 
     galleryItems.forEach((item, index) => {
         const step = document.createElement("article");
         step.className = "project-image-step";
+        if (currentProject.id === "project-07") step.classList.add("master-feature-media");
         const isSpread = currentProject.id === "project-06";
         if (isSpread) {
             step.classList.add("is-spread", "is-full-width");
@@ -382,9 +399,11 @@ if (!processFlow) {
     });
 
     if (currentProject.media) {
-        const appendMediaStep = (content) => {
+        const appendMediaStep = (content, stepClass = "", galleryRole = "") => {
             const step = document.createElement("article");
             step.className = "project-image-step";
+            if (stepClass) step.classList.add(stepClass);
+            if (galleryRole) step.dataset.galleryRole = galleryRole;
             const frame = document.createElement("figure");
             frame.className = "project-image-frame";
             frame.append(content);
@@ -392,20 +411,20 @@ if (!processFlow) {
             gallery.append(step);
         };
 
+        currentProject.media.openingPhotos?.forEach(({ src, alt }) => {
+            const image = document.createElement("img");
+            image.src = src;
+            image.alt = alt;
+            image.loading = "lazy";
+            appendMediaStep(image, "is-opening-photo");
+        });
+
         if (currentProject.media.poster) {
             const poster = document.createElement("img");
             poster.src = currentProject.media.poster;
             poster.alt = "Plakatentwurf";
             poster.loading = "lazy";
-            appendMediaStep(poster);
-        }
-
-        if (currentProject.media.photo) {
-            const photo = document.createElement("img");
-            photo.src = currentProject.media.photo;
-            photo.alt = "Blickwechsel-Plakat in einem Schaukasten an einer Hausfassade.";
-            photo.loading = "lazy";
-            appendMediaStep(photo);
+            appendMediaStep(poster, "", "poster");
         }
 
         if (currentProject.media.videos?.length) {
@@ -441,7 +460,7 @@ if (!processFlow) {
                 videoSource.dataset.src = clip.src;
                 videoSource.type = clip.type;
                 video.append(videoSource);
-                appendMediaStep(video);
+                appendMediaStep(video, currentProject.id === "project-07" ? "master-feature-media" : "");
                 if (autoplayObserver) autoplayObserver.observe(video);
                 else {
                     videoSource.src = clip.src;
@@ -464,17 +483,25 @@ if (!processFlow) {
             videoSource.src = currentProject.media.video;
             videoSource.type = "video/mp4";
             video.append(videoSource);
-            appendMediaStep(video);
+            appendMediaStep(video, "is-centered-video", "movie");
+        }
+
+        if (currentProject.media.photo) {
+            const photo = document.createElement("img");
+            photo.src = currentProject.media.photo;
+            photo.alt = "Blickwechsel-Plakat in einem Schaukasten an einer Hausfassade.";
+            photo.loading = "lazy";
+            appendMediaStep(photo, "", "mockup");
         }
     }
 
     if (currentProject.id === "project-06") {
-        const firstSpread = gallery.querySelector(".project-image-step.is-spread");
-        if (firstSpread) {
-            [...gallery.children]
-                .filter((step) => !step.classList.contains("is-spread"))
-                .forEach((mediaStep) => gallery.insertBefore(mediaStep, firstSpread));
-        }
+        const openingPhotos = [...gallery.querySelectorAll(".project-image-step.is-opening-photo")];
+        const spreads = [...gallery.querySelectorAll(".project-image-step.is-spread")];
+        const endingMedia = ["poster", "mockup", "movie"]
+            .map((role) => gallery.querySelector(`.project-image-step[data-gallery-role="${role}"]`))
+            .filter(Boolean);
+        gallery.replaceChildren(...openingPhotos, ...spreads, ...endingMedia);
     }
 
     if (currentProject.description) {
@@ -515,7 +542,9 @@ if (!processFlow) {
         note.textContent = `${String(index + 1).padStart(2, "0")}  ·  ${project.shortTitle}`;
         const projectDestination = new URL("project.html", window.location.href);
         projectDestination.searchParams.set("id", project.id);
-        note.href = projectDestination.href;
+        note.dataset.destination = projectDestination.href;
+        note.setAttribute("role", "link");
+        note.tabIndex = 0;
         section.append(note);
 
         const allProcessItems = project.id === "project-01"
