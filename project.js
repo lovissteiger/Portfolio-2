@@ -2,92 +2,92 @@ const params = new URLSearchParams(window.location.search);
 const projectId = params.get("id") || "project-01";
 const projectNumber = Math.max(1, Number(projectId.replace("project-", "")) || 1);
 const day24Images = ["01", "05", "02", "03", "06", "07", "09", "08", "12"]
-    .map((image) => `images/24h-${image}.jpg`)
-    .concat("images/24h-spread-701.jpg");
+    .map((image) => `images/24h-${image}.webp`)
+    .concat("images/24h-spread-701.webp");
 const day24ProcessImages = [
-    { src: "images/24h-process/01-fotografie-skizzen.jpg", alt: "Fotografie-Skizzen für die Szenen und Raumaufteilung." },
-    { src: "images/24h-process/02-uhr-analog.jpg", alt: "Analoge Armbanduhr als Zeitmotiv." },
-    { src: "images/24h-process/03-uhr-1232.jpg", alt: "Digitale Armbanduhr mit der Anzeige 12:32." },
-    { src: "images/24h-process/04-uhr-1228.jpg", alt: "Digitale Armbanduhr mit der Anzeige 12:28." },
-    { src: "images/24h-process/05-uhr-0420.jpg", alt: "Digitale Armbanduhr mit grüner Anzeige 4:20." },
-    { src: "images/24h-process/06-verblindet.jpg", alt: "Porträt einer Person mit verbundenen Augen." },
-    { src: "images/24h-process/07-schrei-profil.jpg", alt: "Seitliches Porträt einer schreienden Person." },
-    { src: "images/24h-process/08-mehrfachbelichtung.jpg", alt: "Mehrfachbelichtung eines Gesichts in Bewegung." },
-    { src: "images/24h-process/09-verzerrte-gesichter.jpg", alt: "Verzerrte, übereinanderliegende Gesichter." },
-    { src: "images/24h-process/10-schrei-dunkel.jpg", alt: "Schwarz-weisses Bild eines Schreis im Dunkeln." },
-    { src: "images/24h-process/11-kellerraum.jpg", alt: "Dunkler, leerer Kellerraum." },
-    { src: "images/24h-process/12-treppenhaus.jpg", alt: "Betontreppe in einem schmalen Treppenhaus." },
-    { src: "images/24h-process/13-gruenes-treppenhaus.jpg", alt: "Person in einem grün beleuchteten Treppenhaus." },
-    { src: "images/24h-process/14-schwere-tuer.jpg", alt: "Schwere Tür am Ende eines Betonflurs." }
+    { src: "images/24h-process/01-fotografie-skizzen.webp", alt: "Fotografie-Skizzen für die Szenen und Raumaufteilung." },
+    { src: "images/24h-process/02-uhr-analog.webp", alt: "Analoge Armbanduhr als Zeitmotiv." },
+    { src: "images/24h-process/03-uhr-1232.webp", alt: "Digitale Armbanduhr mit der Anzeige 12:32." },
+    { src: "images/24h-process/04-uhr-1228.webp", alt: "Digitale Armbanduhr mit der Anzeige 12:28." },
+    { src: "images/24h-process/05-uhr-0420.webp", alt: "Digitale Armbanduhr mit grüner Anzeige 4:20." },
+    { src: "images/24h-process/06-verblindet.webp", alt: "Porträt einer Person mit verbundenen Augen." },
+    { src: "images/24h-process/07-schrei-profil.webp", alt: "Seitliches Porträt einer schreienden Person." },
+    { src: "images/24h-process/08-mehrfachbelichtung.webp", alt: "Mehrfachbelichtung eines Gesichts in Bewegung." },
+    { src: "images/24h-process/09-verzerrte-gesichter.webp", alt: "Verzerrte, übereinanderliegende Gesichter." },
+    { src: "images/24h-process/10-schrei-dunkel.webp", alt: "Schwarz-weisses Bild eines Schreis im Dunkeln." },
+    { src: "images/24h-process/11-kellerraum.webp", alt: "Dunkler, leerer Kellerraum." },
+    { src: "images/24h-process/12-treppenhaus.webp", alt: "Betontreppe in einem schmalen Treppenhaus." },
+    { src: "images/24h-process/13-gruenes-treppenhaus.webp", alt: "Person in einem grün beleuchteten Treppenhaus." },
+    { src: "images/24h-process/14-schwere-tuer.webp", alt: "Schwere Tür am Ende eines Betonflurs." }
 ];
 const blickwechselProcessImages = [
-    { src: "images/blickwechsel-process/01-pflanzenform.jpg", alt: "Fotografiertes und freigestelltes Pflanzenfragment." },
-    { src: "images/blickwechsel-process/02-waffen-silhouetten.jpg", alt: "Schwarze Silhouetten verschiedener Waffen auf hellem Grund." },
-    { src: "images/blickwechsel-process/03-formstudien.jpg", alt: "Formstudien verschiedener Werkzeuge und Waffen." },
-    { src: "images/blickwechsel-process/04-materialsammlung.jpg", alt: "Materialbogen aus fotografierten Pflanzenteilen und Holzstücken." },
-    { src: "images/blickwechsel-process/05-form-und-pflanze.jpg", alt: "Freigestellte Pflanzenform über vereinfachten Waffensilhouetten." },
-    { src: "images/blickwechsel-process/06-live-evil-schrift.jpg", alt: "Typografischer LIVE EVIL Entwurf in Fraktur." },
-    { src: "images/blickwechsel-process/07-umwelt-gegen-krieg.jpg", alt: "Plakatstudie mit dem Schriftzug MORE ENVIRONMENT LESS WAR." },
-    { src: "images/blickwechsel-process/08-war-or-nature.jpg", alt: "Plakatentwurf mit der Frage WAR OR NATURE?" },
-    { src: "images/blickwechsel-process/09-waffenreferenz.jpg", alt: "Fotografische Referenz eines Gewehrs mit Patronen aus Blättern." },
-    { src: "images/blickwechsel-process/10-live-evil-entwurf.jpg", alt: "Früher LIVE EVIL Entwurf mit grosser Pflanzenform." },
-    { src: "images/blickwechsel-process/11-final-vital-rot.jpg", alt: "Roter FINAL VITAL Schriftentwurf mit Pflanzenmotiv." },
-    { src: "images/blickwechsel-process/12-final-vital-weiss.jpg", alt: "Weisser FINAL VITAL Entwurf, durch ein Pflanzenmotiv unterbrochen." },
-    { src: "images/blickwechsel-process/13-live-evil-pflanzen.jpg", alt: "LIVE EVIL Typografie mit einer waagrecht verlaufenden Pflanzenform." },
-    { src: "images/blickwechsel-process/14-letterform-pflanzen.jpg", alt: "Pflanzenteile in und zwischen geometrischen Buchstabenformen." },
-    { src: "images/blickwechsel-process/15-blickwechsel-komposition.jpg", alt: "Späte Blickwechsel Komposition aus Pflanzenfragmenten und Typografie." }
+    { src: "images/blickwechsel-process/01-pflanzenform.webp", alt: "Fotografiertes und freigestelltes Pflanzenfragment." },
+    { src: "images/blickwechsel-process/02-waffen-silhouetten.webp", alt: "Schwarze Silhouetten verschiedener Waffen auf hellem Grund." },
+    { src: "images/blickwechsel-process/03-formstudien.webp", alt: "Formstudien verschiedener Werkzeuge und Waffen." },
+    { src: "images/blickwechsel-process/04-materialsammlung.webp", alt: "Materialbogen aus fotografierten Pflanzenteilen und Holzstücken." },
+    { src: "images/blickwechsel-process/05-form-und-pflanze.webp", alt: "Freigestellte Pflanzenform über vereinfachten Waffensilhouetten." },
+    { src: "images/blickwechsel-process/06-live-evil-schrift.webp", alt: "Typografischer LIVE EVIL Entwurf in Fraktur." },
+    { src: "images/blickwechsel-process/07-umwelt-gegen-krieg.webp", alt: "Plakatstudie mit dem Schriftzug MORE ENVIRONMENT LESS WAR." },
+    { src: "images/blickwechsel-process/08-war-or-nature.webp", alt: "Plakatentwurf mit der Frage WAR OR NATURE?" },
+    { src: "images/blickwechsel-process/09-waffenreferenz.webp", alt: "Fotografische Referenz eines Gewehrs mit Patronen aus Blättern." },
+    { src: "images/blickwechsel-process/10-live-evil-entwurf.webp", alt: "Früher LIVE EVIL Entwurf mit grosser Pflanzenform." },
+    { src: "images/blickwechsel-process/11-final-vital-rot.webp", alt: "Roter FINAL VITAL Schriftentwurf mit Pflanzenmotiv." },
+    { src: "images/blickwechsel-process/12-final-vital-weiss.webp", alt: "Weisser FINAL VITAL Entwurf, durch ein Pflanzenmotiv unterbrochen." },
+    { src: "images/blickwechsel-process/13-live-evil-pflanzen.webp", alt: "LIVE EVIL Typografie mit einer waagrecht verlaufenden Pflanzenform." },
+    { src: "images/blickwechsel-process/14-letterform-pflanzen.webp", alt: "Pflanzenteile in und zwischen geometrischen Buchstabenformen." },
+    { src: "images/blickwechsel-process/15-blickwechsel-komposition.webp", alt: "Späte Blickwechsel Komposition aus Pflanzenfragmenten und Typografie." }
 ];
 const hkxpProcessImages = [
-    { src: "images/hkxp/repro-666.jpeg", alt: "Fotografie einer aufgeschlagenen Doppelseite des HKXP-Hefts." },
-    { src: "images/hkxp/repro-663.jpeg", alt: "Fotografie einer typografischen Doppelseite im gedruckten HKXP-Heft." },
-    { src: "images/hkxp/repro-668.jpeg", alt: "Fotografie einer weiteren Doppelseite des gedruckten HKXP-Hefts." },
-    { src: "images/hkxp/hkxp-spread-700.jpg", alt: "Fotografie der roten Doppelseite im aufgeschlagenen HKXP-Heft." }
+    { src: "images/hkxp/repro-666.webp", alt: "Fotografie einer aufgeschlagenen Doppelseite des HKXP-Hefts." },
+    { src: "images/hkxp/repro-663.webp", alt: "Fotografie einer typografischen Doppelseite im gedruckten HKXP-Heft." },
+    { src: "images/hkxp/repro-668.webp", alt: "Fotografie einer weiteren Doppelseite des gedruckten HKXP-Hefts." },
+    { src: "images/hkxp/hkxp-spread-700.webp", alt: "Fotografie der roten Doppelseite im aufgeschlagenen HKXP-Heft." }
 ];
 const londonProcessImages = [
-    { src: "images/london-process/01-field-sketches.jpg", alt: "Skizzierte Porträts und Beobachtungen aus den Corner Shops neben ersten Fotografien." },
-    { src: "images/london-process/02-portraits-and-studies.jpg", alt: "Porträtfotos und Zeichnungen verschiedener Ladenbesitzer." },
-    { src: "images/london-process/03-first-street-panorama.jpg", alt: "Erste Panorama-Montage der untersuchten Ladenfronten." },
-    { src: "images/london-process/04-panorama-sequence.jpg", alt: "Neu angeordnete Ladenfronten als vertikale Bildsequenz." },
-    { src: "images/london-process/05-interview-text-layout.jpg", alt: "Frühe zweiseitige Textsetzung mit Beobachtungen aus dem Ladenbesuch." },
-    { src: "images/london-process/06-page-number-experiments.jpg", alt: "Versuche mit Seitenzahlen und Textblöcken im Buchraster." },
-    { src: "images/london-process/07-column-grid-experiments.jpg", alt: "Variationen von Satzspiegel, Seitenzahlen und Textbreite." },
-    { src: "images/london-process/08-shop-interior-image.jpg", alt: "Einzelfotografie aus dem Ladeninneren als ruhige Buchseite." },
-    { src: "images/london-process/09-interior-to-street.jpg", alt: "Übergang zwischen Ladeninterieur und Strassenszene." },
-    { src: "images/london-process/10-street-portrait.jpg", alt: "Sitzende Person am Strassenrand in einer Londoner Strassenszene." },
-    { src: "images/london-process/11-serif-text-spread.jpg", alt: "Textseite in Serifenschrift neben einem angeschnittenen Strassenfoto." },
-    { src: "images/london-process/12-shopfront-panorama.jpg", alt: "Zusammengesetzte Ladenfronten in einer horizontalen Panoramaansicht." },
-    { src: "images/london-process/13-page-number-story-layout.jpg", alt: "Mehrspaltiges Layout mit grosser Seitenzahl und Ladenfotografien." },
-    { src: "images/london-process/14-story-and-shop-photo.jpg", alt: "Lange Textspalte neben einer Fotografie aus dem Ladeninneren." },
-    { src: "images/london-process/15-final-shopfront-sequence.jpg", alt: "Ausgearbeitete Panorama-Sequenz mehrerer Corner Shops." }
+    { src: "images/london-process/01-field-sketches.webp", alt: "Skizzierte Porträts und Beobachtungen aus den Corner Shops neben ersten Fotografien." },
+    { src: "images/london-process/02-portraits-and-studies.webp", alt: "Porträtfotos und Zeichnungen verschiedener Ladenbesitzer." },
+    { src: "images/london-process/03-first-street-panorama.webp", alt: "Erste Panorama-Montage der untersuchten Ladenfronten." },
+    { src: "images/london-process/04-panorama-sequence.webp", alt: "Neu angeordnete Ladenfronten als vertikale Bildsequenz." },
+    { src: "images/london-process/05-interview-text-layout.webp", alt: "Frühe zweiseitige Textsetzung mit Beobachtungen aus dem Ladenbesuch." },
+    { src: "images/london-process/06-page-number-experiments.webp", alt: "Versuche mit Seitenzahlen und Textblöcken im Buchraster." },
+    { src: "images/london-process/07-column-grid-experiments.webp", alt: "Variationen von Satzspiegel, Seitenzahlen und Textbreite." },
+    { src: "images/london-process/08-shop-interior-image.webp", alt: "Einzelfotografie aus dem Ladeninneren als ruhige Buchseite." },
+    { src: "images/london-process/09-interior-to-street.webp", alt: "Übergang zwischen Ladeninterieur und Strassenszene." },
+    { src: "images/london-process/10-street-portrait.webp", alt: "Sitzende Person am Strassenrand in einer Londoner Strassenszene." },
+    { src: "images/london-process/11-serif-text-spread.webp", alt: "Textseite in Serifenschrift neben einem angeschnittenen Strassenfoto." },
+    { src: "images/london-process/12-shopfront-panorama.webp", alt: "Zusammengesetzte Ladenfronten in einer horizontalen Panoramaansicht." },
+    { src: "images/london-process/13-page-number-story-layout.webp", alt: "Mehrspaltiges Layout mit grosser Seitenzahl und Ladenfotografien." },
+    { src: "images/london-process/14-story-and-shop-photo.webp", alt: "Lange Textspalte neben einer Fotografie aus dem Ladeninneren." },
+    { src: "images/london-process/15-final-shopfront-sequence.webp", alt: "Ausgearbeitete Panorama-Sequenz mehrerer Corner Shops." }
 ];
 const masterProcessImages = [
-    { src: "images/master-process/01-komp-3.jpg", alt: "Früher Master-Entwurf mit radialen Linien in Rot und Blau." },
-    { src: "images/master-process/02-komp-9.jpg", alt: "Typografische Master-Variante über einer radialen Linienform." },
-    { src: "images/master-process/03-komp-8.jpg", alt: "Grüne und blaue Linien fächern sich kreisförmig über die Fläche." },
-    { src: "images/master-process/04-neue-idee.jpg", alt: "Überarbeiteter Entwurf mit grünem Linienfächer und Titel." },
-    { src: "images/master-process/05-neue-idee-3.jpg", alt: "Schwarzer Entwurf mit grün gesetztem Schriftzug MASTER." },
-    { src: "images/master-process/06-neue-idee-6.jpg", alt: "Grüne konzentrische Linien bilden eine kreisförmige Lautsprechermembran." },
-    { src: "images/master-process/07-neue-idee-6-variation.jpg", alt: "Typografie MASTER als helle Variante über dem grünen Linienmuster." },
-    { src: "images/master-process/08-komp-4.jpg", alt: "Blaue und rote radiale Linien mit überlagerter Typografie." },
-    { src: "images/master-process/09-komp-10.jpg", alt: "Master-Komposition aus blauen und roten Linien auf schwarzem Grund." },
-    { src: "images/master-process/10-komp-10-variation.jpg", alt: "Farbvariante der radialen Master-Komposition." },
-    { src: "images/master-process/11-neue-idee-5.jpg", alt: "Grüner Strahlenkranz mit gross gesetzten schwarzen Buchstaben." },
-    { src: "images/master-process/12-neue-idee-6-final.jpg", alt: "Finale grüne Lautsprechermembran mit dichter werdenden konzentrischen Linien." },
-    { src: "images/master-process/13-mak26-01.jpg", alt: "Übersichtsblatt mit fünf schwarz-weissen Studien zu konzentrischen Formen." },
-    { src: "images/master-process/14-mak26-02.jpg", alt: "Übersichtsblatt mit typografischen Master-Varianten und grafischen Studien." },
-    { src: "images/master-process/15-masterdings.jpg", alt: "Finales Master-Plakat mit grünem Schriftzug, Linienmotiv und Konzertangaben." }
+    { src: "images/master-process/01-komp-3.webp", alt: "Früher Master-Entwurf mit radialen Linien in Rot und Blau." },
+    { src: "images/master-process/02-komp-9.webp", alt: "Typografische Master-Variante über einer radialen Linienform." },
+    { src: "images/master-process/03-komp-8.webp", alt: "Grüne und blaue Linien fächern sich kreisförmig über die Fläche." },
+    { src: "images/master-process/04-neue-idee.webp", alt: "Überarbeiteter Entwurf mit grünem Linienfächer und Titel." },
+    { src: "images/master-process/05-neue-idee-3.webp", alt: "Schwarzer Entwurf mit grün gesetztem Schriftzug MASTER." },
+    { src: "images/master-process/06-neue-idee-6.webp", alt: "Grüne konzentrische Linien bilden eine kreisförmige Lautsprechermembran." },
+    { src: "images/master-process/07-neue-idee-6-variation.webp", alt: "Typografie MASTER als helle Variante über dem grünen Linienmuster." },
+    { src: "images/master-process/08-komp-4.webp", alt: "Blaue und rote radiale Linien mit überlagerter Typografie." },
+    { src: "images/master-process/09-komp-10.webp", alt: "Master-Komposition aus blauen und roten Linien auf schwarzem Grund." },
+    { src: "images/master-process/10-komp-10-variation.webp", alt: "Farbvariante der radialen Master-Komposition." },
+    { src: "images/master-process/11-neue-idee-5.webp", alt: "Grüner Strahlenkranz mit gross gesetzten schwarzen Buchstaben." },
+    { src: "images/master-process/12-neue-idee-6-final.webp", alt: "Finale grüne Lautsprechermembran mit dichter werdenden konzentrischen Linien." },
+    { src: "images/master-process/13-mak26-01.webp", alt: "Übersichtsblatt mit fünf schwarz-weissen Studien zu konzentrischen Formen." },
+    { src: "images/master-process/14-mak26-02.webp", alt: "Übersichtsblatt mit typografischen Master-Varianten und grafischen Studien." },
+    { src: "images/master-process/15-masterdings.webp", alt: "Finales Master-Plakat mit grünem Schriftzug, Linienmotiv und Konzertangaben." }
 ];
 const masterProcessVideos = [
-    { kind: "video", src: "media/master/01-ex1-01.mov", mimeType: "video/quicktime", poster: "images/master-process/01-komp-3.jpg", width: 1080, height: 1920, alt: "Frühe Master-Animation, Studie 1." },
-    { kind: "video", src: "media/master/02-ex1-02.mov", mimeType: "video/quicktime", poster: "images/master-process/02-komp-9.jpg", width: 1080, height: 1920, alt: "Frühe Master-Animation, Studie 2." },
-    { kind: "video", src: "media/master/03-ex2-01.mov", mimeType: "video/quicktime", poster: "images/master-process/03-komp-8.jpg", width: 956, height: 648, alt: "Zweite Animationsrunde mit einer kreisförmigen Lautsprechermembran, Studie 1." },
-    { kind: "video", src: "media/master/04-ex2-02.mov", mimeType: "video/quicktime", poster: "images/master-process/08-komp-4.jpg", width: 932, height: 644, alt: "Zweite Animationsrunde mit einer kreisförmigen Lautsprechermembran, Studie 2." },
-    { kind: "video", src: "media/master/05-finale-schwarz-01.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.jpg", width: 1080, height: 1080, alt: "Finale Master-Animation in Schwarz, Version 1." },
-    { kind: "video", src: "media/master/06-finale-schwarz-02.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.jpg", width: 1080, height: 1080, alt: "Finale Master-Animation in Schwarz, Version 2." },
-    { kind: "video", src: "media/master/07-finale-weiss.mp4", mimeType: "video/mp4", poster: "images/master-process/07-neue-idee-6-variation.jpg", width: 1080, height: 1080, alt: "Finale Master-Animation in Weiss." },
-    { kind: "video", src: "media/master/08-remix-01.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.jpg", width: 1080, height: 1920, alt: "Remix der Master-Abschlusskonzert-Animation, Version 1." },
-    { kind: "video", src: "media/master/09-remix-02.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.jpg", width: 1080, height: 1920, alt: "Remix der Master-Abschlusskonzert-Animation, Version 2." },
-    { kind: "video", src: "media/master/10-mak26-ausstellung-animation.mp4", mimeType: "video/mp4", poster: "images/master/ausstellungsplakat.jpg", alt: "Master-Abschlusskonzert-Animation für die Ausstellung 2027." }
+    { kind: "video", src: "media/master/01-ex1-01.mov", mimeType: "video/quicktime", poster: "images/master-process/01-komp-3.webp", width: 1080, height: 1920, alt: "Frühe Master-Animation, Studie 1." },
+    { kind: "video", src: "media/master/02-ex1-02.mov", mimeType: "video/quicktime", poster: "images/master-process/02-komp-9.webp", width: 1080, height: 1920, alt: "Frühe Master-Animation, Studie 2." },
+    { kind: "video", src: "media/master/03-ex2-01.mov", mimeType: "video/quicktime", poster: "images/master-process/03-komp-8.webp", width: 956, height: 648, alt: "Zweite Animationsrunde mit einer kreisförmigen Lautsprechermembran, Studie 1." },
+    { kind: "video", src: "media/master/04-ex2-02.mov", mimeType: "video/quicktime", poster: "images/master-process/08-komp-4.webp", width: 932, height: 644, alt: "Zweite Animationsrunde mit einer kreisförmigen Lautsprechermembran, Studie 2." },
+    { kind: "video", src: "media/master/05-finale-schwarz-01.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.webp", width: 1080, height: 1080, alt: "Finale Master-Animation in Schwarz, Version 1." },
+    { kind: "video", src: "media/master/06-finale-schwarz-02.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.webp", width: 1080, height: 1080, alt: "Finale Master-Animation in Schwarz, Version 2." },
+    { kind: "video", src: "media/master/07-finale-weiss.mp4", mimeType: "video/mp4", poster: "images/master-process/07-neue-idee-6-variation.webp", width: 1080, height: 1080, alt: "Finale Master-Animation in Weiss." },
+    { kind: "video", src: "media/master/08-remix-01.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.webp", width: 1080, height: 1920, alt: "Remix der Master-Abschlusskonzert-Animation, Version 1." },
+    { kind: "video", src: "media/master/09-remix-02.mp4", mimeType: "video/mp4", poster: "images/master-process/15-masterdings.webp", width: 1080, height: 1920, alt: "Remix der Master-Abschlusskonzert-Animation, Version 2." },
+    { kind: "video", src: "media/master/10-mak26-ausstellung-animation.mp4", mimeType: "video/mp4", poster: "images/master/ausstellungsplakat.webp", alt: "Master-Abschlusskonzert-Animation für die Ausstellung 2027." }
 ];
 const masterProcessSequence = [
     ...masterProcessImages.slice(0, 2),
@@ -100,111 +100,111 @@ const masterProcessSequence = [
     ...masterProcessVideos.slice(7)
 ];
 const parisProcessImages = [
-    { src: "images/paris-process/01-autopsie-paris-titel.jpg", alt: "Frühe Titelstudie mit dem Schriftzug Autopsie Paris." },
-    { src: "images/paris-process/02-abfallobjekte-skizzen.jpg", alt: "Handgezeichnete Studien weggeworfener Verpackungen und Behälter." },
-    { src: "images/paris-process/03-abfall-im-strassenraum.jpg", alt: "Überquellender Abfalleimer und achtlos abgestellte Verpackungen auf einer Pariser Strasse." },
-    { src: "images/paris-process/04-fundstuecke-im-stadtraum.jpg", alt: "Fotografische Beobachtungen von Abfall und Gegenständen im Stadtraum." },
-    { src: "images/paris-process/05-abfallbehaelter-entwurf.jpg", alt: "Entwurfsseite mit einer gezeichneten Abfallstation und gesammelten Gegenständen." },
-    { src: "images/paris-process/06-buchseite-mit-fotografie.jpg", alt: "Frühe Buchseite mit einer Fotografie von Strassenabfall und begleitendem Text." },
-    { src: "images/paris-process/07-buchlayout-typografie.jpg", alt: "Buchlayout mit grosser Textspalte und Fotografie eines Abfalleimers." },
-    { src: "images/paris-process/08-pariser-strassen-skizze.jpg", alt: "Skizzierte Pariser Häuserzeile als Ortsstudie." },
-    { src: "images/paris-process/09-karte-der-fundorte.jpg", alt: "Rote Kartenstudie zu Rue de Hesse und Place des Vosges." },
-    { src: "images/paris-process/10-abfallobjekte-katalog.jpg", alt: "Gezeichneter Katalog verschiedener Verpackungen und weggeworfener Gegenstände." },
-    { src: "images/paris-process/11-bac-a-ordures-farbentwurf.jpg", alt: "Rote Titelstudie Bac à ordures mit Abfallmotiven." },
-    { src: "images/paris-process/12-fotografie-und-erzaehlung.jpg", alt: "Buchseite mit erzählendem Text und einer Fotografie eines Pariser Abfalleimers." },
-    { src: "images/paris-process/13-partout-et-pourtant-unique.jpg", alt: "Doppelseitiger Entwurf Partout et pourtant unique mit einer fotografischen Gegenüberstellung." },
-    { src: "images/paris-process/14-rote-buchseite-mit-fotografie.jpg", alt: "Rote Textseite neben einer grossformatigen Fotografie von Strassenabfall." },
-    { src: "images/paris-process/15-bac-a-ordures-final-layout.jpg", alt: "Später Entwurf mit gerastertem Abfallmotiv und dem Titel Bac à ordures." }
+    { src: "images/paris-process/01-autopsie-paris-titel.webp", alt: "Frühe Titelstudie mit dem Schriftzug Autopsie Paris." },
+    { src: "images/paris-process/02-abfallobjekte-skizzen.webp", alt: "Handgezeichnete Studien weggeworfener Verpackungen und Behälter." },
+    { src: "images/paris-process/03-abfall-im-strassenraum.webp", alt: "Überquellender Abfalleimer und achtlos abgestellte Verpackungen auf einer Pariser Strasse." },
+    { src: "images/paris-process/04-fundstuecke-im-stadtraum.webp", alt: "Fotografische Beobachtungen von Abfall und Gegenständen im Stadtraum." },
+    { src: "images/paris-process/05-abfallbehaelter-entwurf.webp", alt: "Entwurfsseite mit einer gezeichneten Abfallstation und gesammelten Gegenständen." },
+    { src: "images/paris-process/06-buchseite-mit-fotografie.webp", alt: "Frühe Buchseite mit einer Fotografie von Strassenabfall und begleitendem Text." },
+    { src: "images/paris-process/07-buchlayout-typografie.webp", alt: "Buchlayout mit grosser Textspalte und Fotografie eines Abfalleimers." },
+    { src: "images/paris-process/08-pariser-strassen-skizze.webp", alt: "Skizzierte Pariser Häuserzeile als Ortsstudie." },
+    { src: "images/paris-process/09-karte-der-fundorte.webp", alt: "Rote Kartenstudie zu Rue de Hesse und Place des Vosges." },
+    { src: "images/paris-process/10-abfallobjekte-katalog.webp", alt: "Gezeichneter Katalog verschiedener Verpackungen und weggeworfener Gegenstände." },
+    { src: "images/paris-process/11-bac-a-ordures-farbentwurf.webp", alt: "Rote Titelstudie Bac à ordures mit Abfallmotiven." },
+    { src: "images/paris-process/12-fotografie-und-erzaehlung.webp", alt: "Buchseite mit erzählendem Text und einer Fotografie eines Pariser Abfalleimers." },
+    { src: "images/paris-process/13-partout-et-pourtant-unique.webp", alt: "Doppelseitiger Entwurf Partout et pourtant unique mit einer fotografischen Gegenüberstellung." },
+    { src: "images/paris-process/14-rote-buchseite-mit-fotografie.webp", alt: "Rote Textseite neben einer grossformatigen Fotografie von Strassenabfall." },
+    { src: "images/paris-process/15-bac-a-ordures-final-layout.webp", alt: "Später Entwurf mit gerastertem Abfallmotiv und dem Titel Bac à ordures." }
 ];
 const honProcessImages = [
-    { src: "images/hon-process/01-geraet-studie-wiederhergestellt.jpg", alt: "Wiederhergestellte Entwurfsseite mit einer schematischen Anordnung der Gerätebauteile." },
-    { src: "images/hon-process/02-tastatur-und-trackpad.jpg", alt: "Technische Zeichnung eines MacBook-Innenaufbaus mit Tastatur und Trackpad." },
-    { src: "images/hon-process/03-anschluesse-und-seitenansichten.jpg", alt: "Zeichnungen der Geräteanschlüsse und seitlichen Gehäuseformen." },
-    { src: "images/hon-process/04-geraeteaufbau.jpg", alt: "Zusammenstellung von Geräteaufbau, Tastatur und Gehäuseansichten." },
-    { src: "images/hon-process/06-gehaeusezeichnung.jpg", alt: "Umrisszeichnung des Gerätegehäuses als Vorlage für weitere Formversuche." },
-    { src: "images/hon-process/07-bestandteile-uebersicht.jpg", alt: "Übersicht zerlegter MacBook-Bestandteile und ihrer Formen." },
-    { src: "images/hon-process/08-buchstaben-aus-bestandteilen.jpg", alt: "Erste Buchstabenformen aus ausgewählten Gerätebestandteilen." },
-    { src: "images/hon-process/09-tastenteile-muster.jpg", alt: "Wiederholte Bauteilformen als dichtes Muster angeordnet." },
-    { src: "images/hon-process/10-raster-und-ausschnitte.jpg", alt: "Raster aus länglichen Öffnungen und kreisförmigen Ausschnitten." },
-    { src: "images/hon-process/11-buchstabenexperimente.jpg", alt: "Konturstudien und zusammengesetzte Buchstaben aus Geräteteilen." },
-    { src: "images/hon-process/12-wortform-studie.jpg", alt: "Freie, verzerrte Schriftstudie aus verformten Buchstabenfragmenten." },
-    { src: "images/hon-process/13-geraetekonturen-und-typografie.jpg", alt: "Gerätekonturen und freie Linienformen in einer typografischen Studie." },
-    { src: "images/hon-process/14-aufbauvarianten.jpg", alt: "Varianten, die technische Geräteansichten mit veränderten Formen kombinieren." },
-    { src: "images/hon-process/15-konturenstudien.jpg", alt: "Überlagerte Konturen und Bauteilzeichnungen als Formexperimente." },
-    { src: "images/hon-process/16-objekt-und-formversuche.jpg", alt: "Grafische Versuche mit ausgewählten Objekt- und Buchstabenformen." },
-    { src: "images/hon-process/17-linien-und-komponenten.jpg", alt: "Abstrahierte Linien und Komponenten in verschiedenen Anordnungen." },
-    { src: "images/hon-process/18-abschliessende-formstudien.jpg", alt: "Späte Formstudien aus Geräteteilen und entwickelten Buchstabenfragmenten." },
-    { src: "images/hon/hon-type-specimen.jpg", alt: "Ausgearbeiteter Schriftsatz der eigens entwickelten Schrift Hon." }
+    { src: "images/hon-process/01-geraet-studie-wiederhergestellt.webp", alt: "Wiederhergestellte Entwurfsseite mit einer schematischen Anordnung der Gerätebauteile." },
+    { src: "images/hon-process/02-tastatur-und-trackpad.webp", alt: "Technische Zeichnung eines MacBook-Innenaufbaus mit Tastatur und Trackpad." },
+    { src: "images/hon-process/03-anschluesse-und-seitenansichten.webp", alt: "Zeichnungen der Geräteanschlüsse und seitlichen Gehäuseformen." },
+    { src: "images/hon-process/04-geraeteaufbau.webp", alt: "Zusammenstellung von Geräteaufbau, Tastatur und Gehäuseansichten." },
+    { src: "images/hon-process/06-gehaeusezeichnung.webp", alt: "Umrisszeichnung des Gerätegehäuses als Vorlage für weitere Formversuche." },
+    { src: "images/hon-process/07-bestandteile-uebersicht.webp", alt: "Übersicht zerlegter MacBook-Bestandteile und ihrer Formen." },
+    { src: "images/hon-process/08-buchstaben-aus-bestandteilen.webp", alt: "Erste Buchstabenformen aus ausgewählten Gerätebestandteilen." },
+    { src: "images/hon-process/09-tastenteile-muster.webp", alt: "Wiederholte Bauteilformen als dichtes Muster angeordnet." },
+    { src: "images/hon-process/10-raster-und-ausschnitte.webp", alt: "Raster aus länglichen Öffnungen und kreisförmigen Ausschnitten." },
+    { src: "images/hon-process/11-buchstabenexperimente.webp", alt: "Konturstudien und zusammengesetzte Buchstaben aus Geräteteilen." },
+    { src: "images/hon-process/12-wortform-studie.webp", alt: "Freie, verzerrte Schriftstudie aus verformten Buchstabenfragmenten." },
+    { src: "images/hon-process/13-geraetekonturen-und-typografie.webp", alt: "Gerätekonturen und freie Linienformen in einer typografischen Studie." },
+    { src: "images/hon-process/14-aufbauvarianten.webp", alt: "Varianten, die technische Geräteansichten mit veränderten Formen kombinieren." },
+    { src: "images/hon-process/15-konturenstudien.webp", alt: "Überlagerte Konturen und Bauteilzeichnungen als Formexperimente." },
+    { src: "images/hon-process/16-objekt-und-formversuche.webp", alt: "Grafische Versuche mit ausgewählten Objekt- und Buchstabenformen." },
+    { src: "images/hon-process/17-linien-und-komponenten.webp", alt: "Abstrahierte Linien und Komponenten in verschiedenen Anordnungen." },
+    { src: "images/hon-process/18-abschliessende-formstudien.webp", alt: "Späte Formstudien aus Geräteteilen und entwickelten Buchstabenfragmenten." },
+    { src: "images/hon/hon-type-specimen.webp", alt: "Ausgearbeiteter Schriftsatz der eigens entwickelten Schrift Hon." }
 ];
 const schnittundformProcessImages = [
-    { src: "images/schnittundform-process/01-kammzeichen-formstudien.jpg", alt: "Drei erste Silhouetten eines japanischen Kamms mit gebogenen Zähnen." },
-    { src: "images/schnittundform-process/02-linien-und-negativform.jpg", alt: "Abstrakte Zeichenstudien mit eingeschnittenen Linien und wechselnden Ausrichtungen." },
-    { src: "images/schnittundform-process/03-bogenformen.jpg", alt: "Varianten des Kammzeichens aus hohen und flachen Bogenformen." },
-    { src: "images/schnittundform-process/04-ovale-symbolvarianten.jpg", alt: "Ovale Symbolstudien mit horizontaler Öffnung und feinem Linienraster." },
-    { src: "images/schnittundform-process/05-logo-mit-namenszug.jpg", alt: "Drei Logoentwürfe, kombiniert mit dem Namen Tanja Haegeli." },
-    { src: "images/schnittundform-process/06-waagerechte-formstudien.jpg", alt: "Längliche Formstudien mit waagerechten Linien im Inneren." },
-    { src: "images/schnittundform-process/07-kamm-und-bogenvarianten.jpg", alt: "Kammzeichen und Bogenformen in mehreren grafischen Varianten." },
-    { src: "images/schnittundform-process/08-symbol-und-wortmarke.jpg", alt: "Drei Kombinationen aus abstraktem Symbol und Namenszug." },
-    { src: "images/schnittundform-process/09-groessen-und-schrifttests.jpg", alt: "Grössen- und Schriftproben für das Kammzeichen und den Namen." },
-    { src: "images/schnittundform-process/10-positionierung-wortmarke.jpg", alt: "Studien zur Position des Namenszugs an länglichen Symbolformen." },
-    { src: "images/schnittundform-process/11-logo-groessenvergleich.jpg", alt: "Vier Grössenvarianten des Kammzeichens mit Namenszug." },
-    { src: "images/schnittundform-process/12-schriftvergleiche.jpg", alt: "Vergleich verschiedener Schriftstile für Tanja Haegeli." },
-    { src: "images/schnittundform-process/13-farbvarianten.jpg", alt: "Zwei graue Farbvarianten des Logos mit Namenszug." },
-    { src: "images/schnittundform-process/14-gebogener-namenszug.jpg", alt: "Studien mit gebogen gesetztem Namen unter dem Kammzeichen." },
-    { src: "images/schnittundform-process/15-kreisfoermige-wortmarke.jpg", alt: "Kreisförmige Anordnung des Namens und zweizeilige Wortmarke." },
-    { src: "images/schnittundform-process/16-ausgearbeitetes-logo.jpg", alt: "Ausgearbeitete Kombination aus Kammzeichen und Tanja Haegeli." },
-    { src: "images/schnittundform-process/17-logo-varianten.jpg", alt: "Zwei fein abgestimmte Logo- und Schriftvarianten." },
-    { src: "images/schnittundform-process/18-finale-logoform.jpg", alt: "Finale Logoform mit Kammzeichen und Namenszug." }
+    { src: "images/schnittundform-process/01-kammzeichen-formstudien.webp", alt: "Drei erste Silhouetten eines japanischen Kamms mit gebogenen Zähnen." },
+    { src: "images/schnittundform-process/02-linien-und-negativform.webp", alt: "Abstrakte Zeichenstudien mit eingeschnittenen Linien und wechselnden Ausrichtungen." },
+    { src: "images/schnittundform-process/03-bogenformen.webp", alt: "Varianten des Kammzeichens aus hohen und flachen Bogenformen." },
+    { src: "images/schnittundform-process/04-ovale-symbolvarianten.webp", alt: "Ovale Symbolstudien mit horizontaler Öffnung und feinem Linienraster." },
+    { src: "images/schnittundform-process/05-logo-mit-namenszug.webp", alt: "Drei Logoentwürfe, kombiniert mit dem Namen Tanja Haegeli." },
+    { src: "images/schnittundform-process/06-waagerechte-formstudien.webp", alt: "Längliche Formstudien mit waagerechten Linien im Inneren." },
+    { src: "images/schnittundform-process/07-kamm-und-bogenvarianten.webp", alt: "Kammzeichen und Bogenformen in mehreren grafischen Varianten." },
+    { src: "images/schnittundform-process/08-symbol-und-wortmarke.webp", alt: "Drei Kombinationen aus abstraktem Symbol und Namenszug." },
+    { src: "images/schnittundform-process/09-groessen-und-schrifttests.webp", alt: "Grössen- und Schriftproben für das Kammzeichen und den Namen." },
+    { src: "images/schnittundform-process/10-positionierung-wortmarke.webp", alt: "Studien zur Position des Namenszugs an länglichen Symbolformen." },
+    { src: "images/schnittundform-process/11-logo-groessenvergleich.webp", alt: "Vier Grössenvarianten des Kammzeichens mit Namenszug." },
+    { src: "images/schnittundform-process/12-schriftvergleiche.webp", alt: "Vergleich verschiedener Schriftstile für Tanja Haegeli." },
+    { src: "images/schnittundform-process/13-farbvarianten.webp", alt: "Zwei graue Farbvarianten des Logos mit Namenszug." },
+    { src: "images/schnittundform-process/14-gebogener-namenszug.webp", alt: "Studien mit gebogen gesetztem Namen unter dem Kammzeichen." },
+    { src: "images/schnittundform-process/15-kreisfoermige-wortmarke.webp", alt: "Kreisförmige Anordnung des Namens und zweizeilige Wortmarke." },
+    { src: "images/schnittundform-process/16-ausgearbeitetes-logo.webp", alt: "Ausgearbeitete Kombination aus Kammzeichen und Tanja Haegeli." },
+    { src: "images/schnittundform-process/17-logo-varianten.webp", alt: "Zwei fein abgestimmte Logo- und Schriftvarianten." },
+    { src: "images/schnittundform-process/18-finale-logoform.webp", alt: "Finale Logoform mit Kammzeichen und Namenszug." }
 ];
 const cornerShopImages = [
-    "repro-550.jpeg", "repro-554.jpeg", "repro-599.jpeg", "repro-555.jpeg", "repro-602.jpeg",
-    "repro-603.jpeg", "repro-581.jpeg", "repro-609.jpeg", "repro-601.jpeg", "london-spread-105-106.jpg"
+    "repro-550.webp", "repro-555.webp", "repro-602.webp", "repro-599.webp", "repro-554.webp",
+    "repro-603.webp", "repro-581.webp", "repro-609.webp", "repro-601.webp", "london-spread-105-106.webp"
 ].map((image) => `images/just-around-the-corner/${image}`);
 const bookImages = [
-    "images/buecher/repro-566.jpeg",
-    "images/buecher/repro-567.jpeg",
-    "images/buecher/repro-670.jpeg",
-    "images/just-around-the-corner/london-spread-105-106.jpg",
-    "images/paris-autopsie/paris-spread-699.jpg",
-    "images/hkxp/hkxp-spread-700.jpg",
-    "images/24h-spread-701.jpg",
-    "images/buecher/repro-704.jpg",
-    "images/buecher/repro-705.jpg"
+    "images/buecher/repro-566.webp",
+    "images/buecher/repro-567.webp",
+    "images/buecher/repro-670.webp",
+    "images/just-around-the-corner/london-spread-105-106.webp",
+    "images/paris-autopsie/paris-spread-699.webp",
+    "images/hkxp/hkxp-spread-700.webp",
+    "images/24h-spread-701.webp",
+    "images/buecher/repro-704.webp",
+    "images/buecher/repro-705.webp"
 ];
 const hkxpImages = [
-    "images/hkxp/repro-666.jpeg",
-    "images/hkxp/repro-663.jpeg",
-    "images/hkxp/repro-668.jpeg",
-    "images/hkxp/hkxp-spread-700.jpg"
+    "images/hkxp/repro-666.webp",
+    "images/hkxp/repro-663.webp",
+    "images/hkxp/repro-668.webp",
+    "images/hkxp/hkxp-spread-700.webp"
 ];
 const parisAutopsieImages = [
-    "repro-545.jpeg", "repro-624.jpeg", "repro-546.jpeg", "repro-617.jpeg", "repro-626.jpeg",
-    "repro-548.jpeg", "repro-625.jpeg", "repro-635.jpeg", "repro-634.jpeg"
+    "repro-545.webp", "repro-546.webp", "repro-617.webp", "repro-624.webp", "repro-626.webp",
+    "repro-625.webp", "repro-635.webp", "repro-634.webp"
 ].map((image) => `images/paris-autopsie/${image}`)
-    .concat("images/paris-autopsie/paris-spread-699.jpg");
-const newspaperImages = ["images/zeitung/repro-562.jpeg"];
+    .concat("images/paris-autopsie/paris-spread-699.webp");
+const newspaperImages = ["images/zeitung/repro-562.webp"];
 const newspaperSpreads = [
-    "images/zeitung/spreads/blickwechsel-01.jpg",
-    "images/zeitung/spreads/blickwechsel-02.jpg",
-    "images/zeitung/spreads/blickwechsel-03.jpg",
-    "images/zeitung/spreads/blickwechsel-04.jpg"
+    "images/zeitung/spreads/blickwechsel-01.webp",
+    "images/zeitung/spreads/blickwechsel-02.webp",
+    "images/zeitung/spreads/blickwechsel-03.webp",
+    "images/zeitung/spreads/blickwechsel-04.webp"
 ];
 const masterProjectImages = [
-    "images/master/ausstellungsplakat.jpg",
-    "images/master/hslu-wettbewerb-plakat-im-schaukasten.jpg"
+    "images/master/ausstellungsplakat.webp",
+    "images/master/hslu-wettbewerb-plakat-im-schaukasten.webp"
 ];
 const honImages = [
-    "images/hon/hon-type-specimen.jpg",
-    "images/hon/font-design-2025-display.jpg",
-    "images/hon/font-design-2025-glyphs.jpg"
+    "images/hon/hon-type-specimen.webp",
+    "images/hon/font-design-2025-display.webp",
+    "images/hon/font-design-2025-glyphs.webp"
 ];
 const schnittundformImages = [
-    "images/schnittundform/repro-707.jpg",
-    "images/schnittundform/repro-711.jpg",
-    "images/schnittundform/repro-713.jpg",
-    "images/schnittundform/repro-718.jpg",
-    "images/schnittundform/repro-720.jpg",
-    "images/schnittundform/repro-721.jpg"
+    "images/schnittundform/repro-707.webp",
+    "images/schnittundform/repro-711.webp",
+    "images/schnittundform/repro-713.webp",
+    "images/schnittundform/repro-718.webp",
+    "images/schnittundform/repro-720.webp",
+    "images/schnittundform/repro-721.webp"
 ];
 const projectCatalog = [
     {
@@ -222,7 +222,7 @@ const projectCatalog = [
         shortTitle: "LONDON",
         images: cornerShopImages,
         description: [
-            "Twenty-eight graphic design students, one city: twenty each focused on a single corner shop, while the other eight were asked to visit every corner shop and briefly document what happened there. Each person experienced London in their own way, through different conversations, sounds and sights. At the heart of the project is an image sequence that runs throughout the book. Arranged chronologically, it traces a long street, bringing every corner shop into view. As they turn the pages, readers are invited to step into the streets of London themselves."
+            "Twenty-eight graphic design students, one city: twenty each focused on a single corner shop, while the other eight were asked to visit every corner shop and briefly document what was happening there. Each person experienced London in their own way, through different conversations, sounds and sights. At the heart of the project is an image sequence that runs throughout the book. Arranged chronologically, it traces a long street, bringing every corner shop into view. As they turn the pages, readers are invited to step into the streets of London themselves."
         ]
     },
     {
@@ -231,7 +231,7 @@ const projectCatalog = [
         shortTitle: "BOOKS",
         images: bookImages,
         description: [
-            "Alongside exploring different areas of design, I learned the craft of bookbinding and hand-bound all of my layout books. I have also made several other books. Combining digital design with analogue processes is important to me and brings an engaging contrast to my work."
+            "I learned the craft of bookbinding and hand-bound all of these layout books myself. I've also created several other books. Combining digital design with analogue processes is important to me and brings an engaging contrast to my work."
         ]
     },
     {
@@ -240,7 +240,7 @@ const projectCatalog = [
         shortTitle: "HKXP",
         images: hkxpImages,
         description: [
-            "The brochure is an information booklet in which five students explain the typographic line system through graphics. In my visualisation, lines and columns take centre stage, forming a visible grid for the text. On the central poster page, I visualised the lines using HKXP. On the pages before and after it, the grid is built from the lines and columns described above. The first page uses the grid of a sans-serif typeface, while the last uses that of a serif typeface."
+            "This brochure is an information booklet in which five students explain the typographic line system through graphics. In my visualisation, lines and columns take centre stage, forming a visible grid for the text. On the central poster page, I visualised the lines using HKXP. On the pages before and after it, the grid is built from the lines and columns described above. The first page uses the grid of a sans-serif typeface, while the last uses that of a serif typeface."
         ]
     },
     {
@@ -261,20 +261,20 @@ const projectCatalog = [
         media: {
             openingPhotos: [
                 {
-                    src: "images/zeitung/media/blickwechsel-plakatfoto-schwarz.jpg",
+                    src: "images/zeitung/media/blickwechsel-plakatfoto-schwarz.webp",
                     alt: "Person hält das schwarz-weisse Blickwechsel-Plakat."
                 },
                 {
-                    src: "images/zeitung/media/blickwechsel-plakatfoto-pflanzen.jpg",
+                    src: "images/zeitung/media/blickwechsel-plakatfoto-pflanzen.webp",
                     alt: "Person hält das Blickwechsel-Plakat mit Pflanzenmotiv."
                 }
             ],
-            photo: "images/zeitung/media/blickwechsel-plakat-im-schaukasten.jpg",
-            poster: "images/zeitung/media/blickwechsel-plakatentwurf.jpg",
+            photo: "images/zeitung/media/blickwechsel-plakat-im-schaukasten.webp",
+            poster: "images/zeitung/media/blickwechsel-plakatentwurf.webp",
             video: "images/zeitung/media/blickwechsel-screen-gun.mp4"
         },
         description: [
-            "The poster is provocative: it confronts viewers directly with the silhouette of a pistol. Wrapped in plants, the weapon refers to the current state of the world, where many countries are focused on war rather than environmental protection. The gun’s silhouette stands in stark contrast to the mass of flowers and foliage draped over it. The wordplay LIVE EVIL, in which only the E in LIVE is reversed, reinforces the message typographically. The poster is a cry against violence and the destruction of further habitats. It stands up for the environment and calls on others to do the same."
+            "This poster is provocative: it confronts viewers directly with the silhouette of a pistol. Wrapped in plants, the weapon refers to the current state of the world, where many countries are focused on war rather than environmental protection. The gun’s silhouette stands in sharp contrast to the mass of flowers and plants draped over it. The wordplay LIVE EVIL, in which only the E in LIVE is reversed, reinforces the message typographically. The poster is a cry against violence and the destruction of further habitats. It stands up for the environment and calls on others to do the same."
         ]
     },
     {
@@ -284,11 +284,11 @@ const projectCatalog = [
         images: masterProjectImages,
         media: {
             videos: [
-                { src: "media/master/10-mak26-ausstellung-animation.mp4", type: "video/mp4", poster: "images/master/ausstellungsplakat.jpg", width: 1080, height: 1920, alt: "Finale Master-Abschlusskonzert-Animation für die Ausstellung 2027." }
+                { src: "media/master/10-mak26-ausstellung-animation.mp4", type: "video/mp4", poster: "images/master/ausstellungsplakat.webp", width: 1080, height: 1920, alt: "Finale Master-Abschlusskonzert-Animation für die Ausstellung 2027." }
             ]
         },
         description: [
-            "The poster was designed as an entry for a competition organized by HSLU for its music graduation concert. The slogan “MASTER ABSCHLUSSKONZERTE” is pushed forward like a bass note, then pulled back, echoing the movement of sound. A green bass-inspired form accompanies the scene, shifting and swelling in rhythm with the music. The objects move like a speaker membrane, adding energy and momentum to the composition. Together, the typography and motion create a dynamic visual identity for the concert."
+            "This poster was designed as an entry piece for a competition organised by HSLU for its music graduation concert. The slogan “MASTER ABSCHLUSSKONZERTE” is pushed forward like a bass note, then pulled back, echoing the movement of sound. A green bass-inspired form accompanies the scene, shifting and swelling in the rhythm of the music. The objects move like a speaker membrane, adding energy and momentum to the composition. Together, the typography and motion create a dynamic visual identity for the concert."
         ]
     },
     {
@@ -297,7 +297,7 @@ const projectCatalog = [
         shortTitle: "TYPO",
         images: honImages,
         description: [
-            "Inspired by the interior of an old MacBook, I developed an original typeface. I took the laptop apart, recreated each layer in Adobe Illustrator, and began experimenting with its shapes and details. By distorting different objects, I created new forms and used them to design an initial version of the typeface. After many revisions, the final version took shape. At first glance, its connection to a MacBook is not obvious; it becomes clear only when you follow the design process and see where the letterforms came from."
+            "Inspired by the interior of an old MacBook, I developed an original typeface. I took the laptop apart, recreated each layer in Adobe Illustrator, and began experimenting with its shapes and details. By distorting different objects, I created new forms and used them to design an initial version of the typeface. After many revisions, the final version took shape. At first glance, its connection to a MacBook is not obvious; it only becomes clear when you follow the design process and see where the letterforms came from."
         ]
     },
     {
@@ -306,7 +306,7 @@ const projectCatalog = [
         shortTitle: "SCHNITTUNDFORM",
         images: schnittundformImages,
         description: [
-            "Schnittundform was my first commissioned project for a hair salon. The brief included a new logo and typeface, plus supporting materials such as receipts and other business documents. The comb symbol draws on a traditional Japanese comb, which I adapted and developed into a new form. The project also included the entrance door lettering and a window film featuring the logo, creating a cohesive visual identity for the salon."
+            "Schnittundform was my first commission for a hair salon. The brief included a new logo and typeface, as well as receipts and other business documents. The comb symbol was inspired by a traditional Japanese comb, which I adapted and developed into a new form. The project also included lettering for the entrance door and a window film featuring the logo, creating a cohesive visual identity for the salon."
         ]
     }
 ];
@@ -314,7 +314,7 @@ const fallbackProject = {
     id: `project-${String(projectNumber).padStart(2, "0")}`,
     title: `Projekt ${String(projectNumber).padStart(2, "0")}`,
     shortTitle: `PROJEKT ${String(projectNumber).padStart(2, "0")}`,
-    images: ["images/store-spread.png", "images/pavement-texture.png"]
+    images: ["images/store-spread.webp", "images/pavement-texture.webp"]
 };
 const currentProject = projectCatalog[projectNumber - 1] || fallbackProject;
 const projectImages = currentProject.images;
@@ -346,6 +346,10 @@ if (processLink) {
 }
 
 if (!processFlow) {
+    const landscapeProjectIds = ["project-01", "project-02", "project-03", "project-04", "project-05"];
+    const hasLandscapeGallery = landscapeProjectIds.includes(currentProject.id);
+    if (hasLandscapeGallery) gallery?.classList.add("project-gallery--landscape");
+    if (currentProject.id === "project-02") gallery?.classList.add("project-gallery--london");
     if (currentProject.id === "project-06") gallery?.classList.add("project-gallery--newspaper");
     if (currentProject.id === "project-07") gallery?.classList.add("project-gallery--master");
 
@@ -364,10 +368,18 @@ if (!processFlow) {
     const makeFinalImageWide = currentProject.id === "project-07"
         ? false
         : [1, 3].includes(galleryImageCount % 5);
+    const closeUpFinalProjects = ["project-01", "project-04", "project-05"];
 
     galleryItems.forEach((item, index) => {
         const step = document.createElement("article");
         step.className = "project-image-step";
+        const imageSource = typeof item === "string" ? item : item.src;
+        const isCloseUp = imageSource.endsWith("london-spread-105-106.webp")
+            || (closeUpFinalProjects.includes(currentProject.id) && index === galleryImageCount - 1);
+        if (isCloseUp) step.classList.add("is-close-up");
+        if (currentProject.id === "project-05" && index === galleryImageCount - 1) {
+            step.classList.add("is-extra-close-up");
+        }
         if (currentProject.id === "project-07") step.classList.add("master-feature-media");
         const isSpread = currentProject.id === "project-06";
         if (isSpread) {

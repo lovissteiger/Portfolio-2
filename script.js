@@ -31,15 +31,15 @@ const touchPhoneQuery = window.matchMedia("(max-width: 760px) and (hover: none) 
 const gridProjectTitleText = gridProjectTitle?.querySelector("span");
 const projectTitles = ["24H", "LONDON", "BOOKS", "HKXP", "PARIS", "BLICKWECHSEL", "MASTER", "TYPO", "SCHNITTUNDFORM"];
 const processPreviewImages = {
-    "project-01": ["images/24h-process/01-fotografie-skizzen.jpg", "images/24h-process/02-uhr-analog.jpg", "images/24h-process/03-uhr-1232.jpg"],
-    "project-02": ["images/london-process/01-field-sketches.jpg", "images/london-process/02-portraits-and-studies.jpg", "images/london-process/03-first-street-panorama.jpg"],
-    "project-03": ["images/buecher/repro-566.jpeg", "images/buecher/repro-567.jpeg", "images/buecher/repro-670.jpeg"],
-    "project-04": ["images/hkxp/repro-666.jpeg", "images/hkxp/repro-663.jpeg", "images/hkxp/repro-668.jpeg"],
-    "project-05": ["images/paris-process/01-autopsie-paris-titel.jpg", "images/paris-process/02-abfallobjekte-skizzen.jpg", "images/paris-process/03-abfall-im-strassenraum.jpg"],
-    "project-06": ["images/blickwechsel-process/01-pflanzenform.jpg", "images/blickwechsel-process/02-waffen-silhouetten.jpg", "images/blickwechsel-process/03-formstudien.jpg"],
-    "project-07": ["images/master-process/01-komp-3.jpg", "images/master-process/02-komp-9.jpg", "images/master-process/03-komp-8.jpg"],
-    "project-08": ["images/hon-process/01-geraet-studie-wiederhergestellt.jpg", "images/hon-process/02-tastatur-und-trackpad.jpg", "images/hon-process/03-anschluesse-und-seitenansichten.jpg"],
-    "project-09": ["images/schnittundform-process/01-kammzeichen-formstudien.jpg", "images/schnittundform-process/02-linien-und-negativform.jpg", "images/schnittundform-process/03-bogenformen.jpg"]
+    "project-01": ["images/24h-process/01-fotografie-skizzen.webp", "images/24h-process/02-uhr-analog.webp", "images/24h-process/03-uhr-1232.webp"],
+    "project-02": ["images/london-process/01-field-sketches.webp", "images/london-process/02-portraits-and-studies.webp", "images/london-process/03-first-street-panorama.webp"],
+    "project-03": ["images/buecher/repro-566.webp", "images/buecher/repro-567.webp", "images/buecher/repro-670.webp"],
+    "project-04": ["images/hkxp/repro-666.webp", "images/hkxp/repro-663.webp", "images/hkxp/repro-668.webp"],
+    "project-05": ["images/paris-process/01-autopsie-paris-titel.webp", "images/paris-process/02-abfallobjekte-skizzen.webp", "images/paris-process/03-abfall-im-strassenraum.webp"],
+    "project-06": ["images/blickwechsel-process/01-pflanzenform.webp", "images/blickwechsel-process/02-waffen-silhouetten.webp", "images/blickwechsel-process/03-formstudien.webp"],
+    "project-07": ["images/master-process/01-komp-3.webp", "images/master-process/02-komp-9.webp", "images/master-process/03-komp-8.webp"],
+    "project-08": ["images/hon-process/01-geraet-studie-wiederhergestellt.webp", "images/hon-process/02-tastatur-und-trackpad.webp", "images/hon-process/03-anschluesse-und-seitenansichten.webp"],
+    "project-09": ["images/schnittundform-process/01-kammzeichen-formstudien.webp", "images/schnittundform-process/02-linien-und-negativform.webp", "images/schnittundform-process/03-bogenformen.webp"]
 };
 const originalCards = galleryTrack
     ? [...galleryTrack.querySelectorAll("button.work-image[data-project-id]")]
