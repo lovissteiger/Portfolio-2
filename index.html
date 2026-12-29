@@ -2,54 +2,47 @@
 <html lang="de">
 <head>
     <meta charset="utf-8" />
+    <script>
+        const loaderKey = "lovis-portfolio-loader-shown";
+        let showLoader = true;
+        try { showLoader = sessionStorage.getItem(loaderKey) !== "true"; } catch {}
+        if (showLoader) {
+            document.documentElement.classList.add("site-loading");
+            window.__siteLoaderFallback = window.setTimeout(() => {
+                document.documentElement.classList.remove("site-loading");
+                try { sessionStorage.setItem(loaderKey, "true"); } catch {}
+            }, 45000);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Lovis Steiger — Portfolio und visuelle Arbeiten." />
     <title>Lovis Steiger — Work</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=site-about-sketches-subpage" />
 </head>
 <body data-view="overview">
+    <div class="site-preloader" data-site-preloader role="progressbar" aria-label="Website wird geladen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="site-preloader__circle" aria-hidden="true"></span>
+    </div>
     <div class="site-cursor is-hidden" aria-hidden="true"></div>
     <main class="portfolio-screen">
         <header class="site-nav">
-            <a class="info-link" role="link" tabindex="0" data-destination="info.html">ABOUT ME</a>
-            <a class="nav-work" role="link" tabindex="0" data-destination="#work"><span class="nav-work-scroll">PROCESS</span><span class="nav-work-overview">WORK</span></a>
+            <div class="about-sketch-switch">
+                <a class="info-link" role="link" tabindex="0" data-destination="info.html">ABOUT ME</a>
+                <div class="about-sketch-choices">
+                    <a role="link" tabindex="0" data-destination="sketches.html">SKETCHES</a>
+                </div>
+            </div>
+            <div class="project-work-switch site-work-switch">
+                <a class="project-work-link nav-work" role="link" tabindex="0" data-destination="#work"><span class="nav-work-scroll">PROCESS</span><span class="nav-work-overview">WORK</span></a>
+                <div class="project-work-choices">
+                    <a class="nav-work-alternate" role="link" tabindex="0" data-destination="index.html?view=scroll#work">PROCESS</a>
+                </div>
+            </div>
             <div class="contact-menu">
                 <a class="contact-trigger" role="link" tabindex="0" data-destination="mailto:lovissteiger@icloud.com">CONTACT</a>
                 <a class="contact-social-link" role="link" tabindex="0" data-destination="https://www.instagram.com/lovissteiger/" data-new-tab="true">SOCIALS</a>
             </div>
         </header>
-
-        <div class="view-switch view-switch-scroll" aria-label="Layout wählen">
-            <button class="view-button" type="button" data-view-choice="scroll" aria-label="Verspielte Bildansicht anzeigen" aria-pressed="false">
-                <span class="flight-icon" aria-hidden="true">
-                    <img src="images/24h-process/01-fotografie-skizzen.webp" alt="" />
-                    <img src="images/london-process/01-field-sketches.webp" alt="" />
-                    <img src="images/buecher/repro-566.webp" alt="" />
-                    <img src="images/hkxp/repro-666.webp" alt="" />
-                    <img src="images/paris-process/01-autopsie-paris-titel.webp" alt="" />
-                    <img src="images/blickwechsel-process/01-pflanzenform.webp" alt="" />
-                    <img src="images/master-process/01-komp-3.webp" alt="" />
-                    <img src="images/hon-process/01-geraet-studie-wiederhergestellt.webp" alt="" />
-                    <img src="images/schnittundform-process/01-kammzeichen-formstudien.webp" alt="" />
-                </span>
-            </button>
-        </div>
-
-        <div class="view-switch view-switch-grid">
-            <button class="view-button grid-icon is-active" type="button" data-view-choice="overview" aria-label="Als Übersichtsraster anzeigen" aria-pressed="true">
-                <span class="grid-icon-tiles" aria-hidden="true">
-                    <img src="images/24h-01.webp" alt="" />
-                    <img src="images/just-around-the-corner/repro-554.webp" alt="" />
-                    <img src="images/buecher/repro-566.webp" alt="" />
-                    <img src="images/hkxp/hkxp-preview.webp" alt="" />
-                    <img src="images/paris-autopsie/repro-545.webp" alt="" />
-                    <img src="images/zeitung/repro-562.webp" alt="" />
-                    <img src="images/neue-idee-6/neue-idee-6.webp" alt="" />
-                    <img src="images/hon/typo-preview.webp" alt="" />
-                    <img src="images/schnittundform/logo-symbol.webp" alt="" />
-                </span>
-            </button>
-        </div>
 
         <section class="gallery-area" id="work" aria-label="Ausgewählte Arbeiten">
             <div class="gallery-window">
@@ -79,7 +72,9 @@
         </section>
 
     </main>
-    <script src="script.js"></script>
+    <script src="process-data.js?v=process-gallery-images"></script>
+    <script src="script.js?v=process-grid-all-images-zoom"></script>
     <script src="navigation.js"></script>
+    <script src="preloader.js"></script>
 </body>
 </html>

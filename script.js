@@ -19,9 +19,9 @@ if (siteCursor) {
     document.documentElement.addEventListener("pointerenter", () => siteCursor.classList.remove("is-hidden"));
 }
 
-const layoutButtons = document.querySelectorAll("[data-view-choice]");
 const infoLink = document.querySelector(".info-link");
 const navWorkLink = document.querySelector(".nav-work");
+const navWorkAlternateLink = document.querySelector(".nav-work-alternate");
 const galleryWindow = document.querySelector(".gallery-window");
 const galleryTrack = document.querySelector(".gallery-track");
 const galleryArea = document.querySelector(".gallery-area");
@@ -30,17 +30,24 @@ const processInstruction = document.querySelector(".process-instruction");
 const touchPhoneQuery = window.matchMedia("(max-width: 760px) and (hover: none) and (pointer: coarse)");
 const gridProjectTitleText = gridProjectTitle?.querySelector("span");
 const projectTitles = ["24H", "LONDON", "BOOKS", "HKXP", "PARIS", "BLICKWECHSEL", "MASTER", "TYPO", "SCHNITTUNDFORM"];
-const processPreviewImages = {
-    "project-01": ["images/24h-process/01-fotografie-skizzen.webp", "images/24h-process/02-uhr-analog.webp", "images/24h-process/03-uhr-1232.webp"],
-    "project-02": ["images/london-process/01-field-sketches.webp", "images/london-process/02-portraits-and-studies.webp", "images/london-process/03-first-street-panorama.webp"],
-    "project-03": ["images/buecher/repro-566.webp", "images/buecher/repro-567.webp", "images/buecher/repro-670.webp"],
-    "project-04": ["images/hkxp/repro-666.webp", "images/hkxp/repro-663.webp", "images/hkxp/repro-668.webp"],
-    "project-05": ["images/paris-process/01-autopsie-paris-titel.webp", "images/paris-process/02-abfallobjekte-skizzen.webp", "images/paris-process/03-abfall-im-strassenraum.webp"],
-    "project-06": ["images/blickwechsel-process/01-pflanzenform.webp", "images/blickwechsel-process/02-waffen-silhouetten.webp", "images/blickwechsel-process/03-formstudien.webp"],
-    "project-07": ["images/master-process/01-komp-3.webp", "images/master-process/02-komp-9.webp", "images/master-process/03-komp-8.webp"],
-    "project-08": ["images/hon-process/01-geraet-studie-wiederhergestellt.webp", "images/hon-process/02-tastatur-und-trackpad.webp", "images/hon-process/03-anschluesse-und-seitenansichten.webp"],
-    "project-09": ["images/schnittundform-process/01-kammzeichen-formstudien.webp", "images/schnittundform-process/02-linien-und-negativform.webp", "images/schnittundform-process/03-bogenformen.webp"]
-};
+const processGalleryData = window.portfolioProcessGalleryData;
+const processGridSource = (entry) => typeof entry === "string"
+    ? entry
+    : entry.kind === "video" ? entry.poster || entry.src : entry.src;
+const processPreviewImages = Object.fromEntries([
+    ["project-01", processGalleryData.day24ProcessImages],
+    ["project-02", processGalleryData.londonProcessImages],
+    ["project-03", processGalleryData.bookImages],
+    ["project-04", processGalleryData.hkxpProcessImages],
+    ["project-05", processGalleryData.parisProcessImages],
+    ["project-06", processGalleryData.blickwechselProcessImages],
+    ["project-07", processGalleryData.masterProcessSequence],
+    ["project-08", processGalleryData.honProcessImages],
+    ["project-09", processGalleryData.schnittundformProcessImages]
+].map(([projectId, entries]) => [
+    projectId,
+    [...new Set(entries.map(processGridSource).filter(Boolean))]
+]));
 const originalCards = galleryTrack
     ? [...galleryTrack.querySelectorAll("button.work-image[data-project-id]")]
     : [];
@@ -53,6 +60,7 @@ let motionStates = [];
 let previousFrame = 0;
 let processZoom = 1;
 let processZoomTarget = 1;
+let processEntrySequencePlayed = false;
 let processInstructionTimer = 0;
 let processColorFlashTimer = 0;
 let processPointerX = window.innerWidth / 2;
@@ -113,19 +121,17 @@ if (galleryTrack && originalCards.length) {
         }
     });
 
-    // Add two process images per project for the floating process view.
-    for (let repeat = 0; repeat < 2; repeat += 1) {
-        originalCards.forEach((card) => {
+    // Add one floating card for every remaining image in each process gallery.
+    originalCards.forEach((card) => {
+        const previewImages = processPreviewImages[card.dataset.projectId] || [];
+        for (let imageIndex = 1; imageIndex < previewImages.length; imageIndex += 1) {
             const copy = card.cloneNode(true);
             copy.classList.add("loop-copy");
-            copy.dataset.projectImageIndex = String(repeat + 1);
+            copy.dataset.projectImageIndex = String(imageIndex);
             copy.querySelector(".work-image-preview-video")?.remove();
-            const image = copy.querySelector("img");
-            const processImage = processPreviewImages[copy.dataset.projectId]?.[repeat + 1];
-            if (image && processImage) image.src = processImage;
             galleryTrack.append(copy);
-        });
-    }
+        }
+    });
 }
 
 const setProcessPreviewImages = (view) => {
@@ -157,7 +163,8 @@ const setMasterPreviewPlayback = (view = document.body.dataset.view) => {
 };
 
 const resetScrollMotion = () => {
-    if (!galleryTrack || document.body.dataset.view !== "scroll") return;
+    if (!galleryTrack || document.body.dataset.view !== "scroll"
+        || document.documentElement.classList.contains("site-loading")) return;
     const cards = [...galleryTrack.querySelectorAll(".work-image")];
     if (touchPhoneQuery.matches) {
         cards.forEach((card) => {
@@ -165,6 +172,7 @@ const resetScrollMotion = () => {
             card.style.removeProperty("scale");
             card.style.removeProperty("left");
             card.style.removeProperty("top");
+            card.style.removeProperty("opacity");
         });
         motionStates = [];
         previousFrame = 0;
@@ -172,12 +180,15 @@ const resetScrollMotion = () => {
         processZoomTarget = 1;
         return;
     }
+    const animateEntry = !processEntrySequencePlayed;
+    processEntrySequencePlayed = true;
     const occupied = [];
     motionStates = cards.map((card, index) => {
         card.style.removeProperty("translate");
         card.style.removeProperty("scale");
         card.style.removeProperty("left");
         card.style.removeProperty("top");
+        card.style.removeProperty("opacity");
 
         const width = card.offsetWidth;
         const height = card.offsetHeight;
@@ -204,20 +215,33 @@ const resetScrollMotion = () => {
         occupied.push({ centerX: left + width / 2, centerY: top + height / 2, width, height });
         card.style.left = `${left}px`;
         card.style.top = `${top}px`;
+        const entrySide = index % 4;
+        const entryStartX = entrySide === 0 ? -width - left
+            : entrySide === 1 ? window.innerWidth + width - left : 0;
+        const entryStartY = entrySide === 2 ? -height - top
+            : entrySide === 3 ? window.innerHeight + height - top : 0;
+        const entryProgress = animateEntry ? 0 : 1;
+        const startX = animateEntry ? entryStartX : 0;
+        const startY = animateEntry ? entryStartY : 0;
         const speed = 18 + Math.random() * 28;
         const vx = (Math.random() < .5 ? -1 : 1) * speed;
         const vy = (Math.random() < .5 ? -1 : 1) * speed;
+        if (animateEntry) card.style.opacity = "0";
         return {
             card,
-            x: 0,
-            y: 0,
+            x: startX,
+            y: startY,
             vx,
             vy,
             driftVx: vx,
             driftVy: vy,
             scattering: false,
             hoverScale: 1,
-            phase: index * .73 + Math.random() * 2
+            phase: index * .73 + Math.random() * 2,
+            entryStartX,
+            entryStartY,
+            entryStartAt: animateEntry ? performance.now() + index * 16 : 0,
+            entryProgress
         };
     });
     previousFrame = 0;
@@ -229,6 +253,7 @@ const clearScrollMotion = () => {
         card.style.removeProperty("scale");
         card.style.removeProperty("left");
         card.style.removeProperty("top");
+        card.style.removeProperty("opacity");
     });
     motionStates = [];
     previousFrame = 0;
@@ -237,7 +262,8 @@ const clearScrollMotion = () => {
 };
 
 const animateFloatingCards = (now) => {
-    if (document.body.dataset.view === "scroll" && galleryTrack && !touchPhoneQuery.matches) {
+    if (document.body.dataset.view === "scroll" && galleryTrack && !touchPhoneQuery.matches
+        && !document.documentElement.classList.contains("site-loading")) {
         if (!motionStates.length) resetScrollMotion();
         const deltaTime = previousFrame ? Math.min((now - previousFrame) / 1000, .045) : 0;
         processZoom += (processZoomTarget - processZoom) * Math.min(1, deltaTime * 4.2);
@@ -246,10 +272,26 @@ const animateFloatingCards = (now) => {
         motionStates.forEach((state) => {
             const width = state.card.offsetWidth;
             const height = state.card.offsetHeight;
-            state.x += state.vx * deltaTime;
-            state.y += state.vy * deltaTime;
+            if (state.entryProgress < 1) {
+                if (now >= state.entryStartAt) {
+                    const progress = Math.min(1, (now - state.entryStartAt) / 420);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    state.x = state.entryStartX * (1 - eased);
+                    state.y = state.entryStartY * (1 - eased);
+                    state.entryProgress = progress;
+                    state.card.style.opacity = String(Math.min(1, progress * 1.5));
+                    if (progress === 1) {
+                        state.x = 0;
+                        state.y = 0;
+                        state.card.style.removeProperty("opacity");
+                    }
+                }
+            } else {
+                state.x += state.vx * deltaTime;
+                state.y += state.vy * deltaTime;
+            }
 
-            if (state.scattering) {
+            if (state.entryProgress >= 1 && state.scattering) {
                 const drag = Math.pow(.12, deltaTime);
                 state.vx *= drag;
                 state.vy *= drag;
@@ -262,26 +304,26 @@ const animateFloatingCards = (now) => {
 
             let centerX = viewportCenterX + (state.card.offsetLeft + width / 2 + state.x - viewportCenterX) * processZoom;
             let centerY = viewportCenterY + (state.card.offsetTop + height / 2 + state.y - viewportCenterY) * processZoom;
-            const hoverTarget = state.card.matches(":hover") ? 1.2 : 1;
+            const hoverTarget = state.card.matches(":hover") ? 1.5 : 1;
             state.hoverScale += (hoverTarget - state.hoverScale) * Math.min(1, deltaTime * 8);
             const scale = (.88 + .2 * (.5 + .5 * Math.sin(now / 1850 + state.phase))) * processZoom * state.hoverScale;
-            if (centerX - width * scale / 2 < 0) {
+            if (state.entryProgress >= 1 && centerX - width * scale / 2 < 0) {
                 const correction = width * scale / 2 - centerX;
                 state.x += correction / processZoom;
                 centerX += correction;
                 state.vx = Math.abs(state.vx);
-            } else if (centerX + width * scale / 2 > window.innerWidth) {
+            } else if (state.entryProgress >= 1 && centerX + width * scale / 2 > window.innerWidth) {
                 const correction = window.innerWidth - width * scale / 2 - centerX;
                 state.x += correction / processZoom;
                 centerX += correction;
                 state.vx = -Math.abs(state.vx);
             }
-            if (centerY - height * scale / 2 < 0) {
+            if (state.entryProgress >= 1 && centerY - height * scale / 2 < 0) {
                 const correction = height * scale / 2 - centerY;
                 state.y += correction / processZoom;
                 centerY += correction;
                 state.vy = Math.abs(state.vy);
-            } else if (centerY + height * scale / 2 > window.innerHeight) {
+            } else if (state.entryProgress >= 1 && centerY + height * scale / 2 > window.innerHeight) {
                 const correction = window.innerHeight - height * scale / 2 - centerY;
                 state.y += correction / processZoom;
                 centerY += correction;
@@ -330,7 +372,7 @@ galleryWindow?.addEventListener("wheel", (event) => {
     if (document.body.dataset.view !== "scroll" || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     event.preventDefault();
     const factor = event.deltaY > 0 ? .86 : 1.16;
-    processZoomTarget = Math.max(.42, Math.min(2.1, processZoomTarget * factor));
+    processZoomTarget = Math.max(.3, Math.min(3.2, processZoomTarget * factor));
 }, { passive: false });
 
 const syncInfoLink = () => {
@@ -341,10 +383,13 @@ const syncInfoLink = () => {
 };
 
 const syncWorkLink = () => {
-    if (!navWorkLink) return;
-    navWorkLink.dataset.destination = document.body.dataset.view === "scroll"
+    const isProcess = document.body.dataset.view === "scroll";
+    if (navWorkLink) navWorkLink.dataset.destination = "#work";
+    if (!navWorkAlternateLink) return;
+    navWorkAlternateLink.textContent = isProcess ? "WORK" : "PROCESS";
+    navWorkAlternateLink.dataset.destination = isProcess
         ? "index.html?view=overview#work"
-        : "#work";
+        : "index.html?view=scroll#work";
 };
 
 const updateGridProjectTitlePosition = () => {
@@ -406,26 +451,6 @@ const resetOverviewTransform = () => {
     galleryTrack.style.removeProperty("--grid-drag-rotate-y");
     galleryTrack.style.removeProperty("--grid-drag-rotate-z");
     galleryTrack.style.removeProperty("--grid-perspective");
-};
-
-const setView = (view) => {
-    hideGridProjectTitle();
-    draggedGallery = null;
-    resetOverviewTransform();
-    document.body.dataset.view = view;
-    setProcessPreviewImages(view);
-    setMasterPreviewPlayback(view);
-    updateProcessInstruction(view);
-    layoutButtons.forEach((button) => {
-        const isSelected = button.dataset.viewChoice === view;
-        button.classList.toggle("is-active", isSelected);
-        button.setAttribute("aria-pressed", String(isSelected));
-    });
-    syncInfoLink();
-    syncWorkLink();
-    if (view === "scroll") window.requestAnimationFrame(resetScrollMotion);
-    else clearScrollMotion();
-    window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 galleryArea?.addEventListener("pointerdown", (event) => {
@@ -500,19 +525,10 @@ galleryTrack?.addEventListener("click", (event) => {
     window.location.assign(projectUrl.href);
 });
 
-layoutButtons.forEach((button) => {
-    button.addEventListener("click", () => setView(button.dataset.viewChoice));
-});
-
 const requestedView = new URLSearchParams(window.location.search).get("view");
 if (requestedView === "overview" || requestedView === "scroll") {
     document.body.dataset.view = requestedView;
     setProcessPreviewImages(requestedView);
-    layoutButtons.forEach((button) => {
-        const isSelected = button.dataset.viewChoice === requestedView;
-        button.classList.toggle("is-active", isSelected);
-        button.setAttribute("aria-pressed", String(isSelected));
-    });
 }
 setMasterPreviewPlayback();
 document.addEventListener("visibilitychange", () => setMasterPreviewPlayback());

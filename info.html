@@ -2,16 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <script>
+        const loaderKey = "lovis-portfolio-loader-shown";
+        let showLoader = true;
+        try { showLoader = sessionStorage.getItem(loaderKey) !== "true"; } catch {}
+        if (showLoader) {
+            document.documentElement.classList.add("site-loading");
+            window.__siteLoaderFallback = window.setTimeout(() => {
+                document.documentElement.classList.remove("site-loading");
+                try { sessionStorage.setItem(loaderKey, "true"); } catch {}
+            }, 45000);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google" content="notranslate" />
     <meta name="description" content="About graphic designer Lovis Steiger and his work." />
     <title>About Me — Lovis Steiger</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=site-about-sketches-subpage" />
 </head>
 <body class="info-page">
+    <div class="site-preloader" data-site-preloader role="progressbar" aria-label="Website wird geladen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="site-preloader__circle" aria-hidden="true"></span>
+    </div>
     <div class="site-cursor is-hidden" aria-hidden="true"></div>
     <header class="project-nav">
-        <a role="link" tabindex="0" data-destination="info.html" aria-current="page">ABOUT ME</a>
+        <div class="about-sketch-switch">
+            <a role="link" tabindex="0" data-destination="info.html" aria-current="page">ABOUT ME</a>
+            <div class="about-sketch-choices">
+                <a role="link" tabindex="0" data-destination="sketches.html">SKETCHES</a>
+            </div>
+        </div>
         <div class="info-view-switch">
             <a class="info-view-current" role="link" tabindex="0" data-info-current data-destination="index.html?view=overview#work">WORK</a>
             <div class="info-view-choices">
@@ -31,11 +51,12 @@
             </div>
         </section>
         <section class="project-description info-description" aria-label="About me">
-            <p>My name is Lovis Steiger. I’m 18 years old and in my third year of graphic design training at Fachklasse Grafik in Lucerne. I’m interested in a wide range of design disciplines and always open to learning new things, both analog and digital.</p>
+            <p>My name is Lovis Steiger. I’m 18 years old and live in Lucerne, Switzerland. I’m currently in my third year of graphic design training at Fachklasse Grafik Luzern. I’m interested in many different areas of design and always enjoy learning new things and developing my skills, both analog and digital.</p>
         </section>
     </main>
     <script src="cursor.js"></script>
     <script src="info.js"></script>
     <script src="navigation.js"></script>
+    <script src="preloader.js"></script>
 </body>
 </html>

@@ -1,5 +1,10 @@
 const navigableElements = document.querySelectorAll("[data-destination]");
 
+document.querySelectorAll('[data-destination*="info.html"]').forEach((link) => {
+    link.textContent = "ABOUT ME";
+    link.setAttribute("aria-label", "About Me");
+});
+
 const navigateToDestination = (element) => {
     const destination = element.dataset.destination;
     if (!destination) return;

@@ -2,15 +2,35 @@
 <html lang="de">
 <head>
     <meta charset="utf-8" />
+    <script>
+        const loaderKey = "lovis-portfolio-loader-shown";
+        let showLoader = true;
+        try { showLoader = sessionStorage.getItem(loaderKey) !== "true"; } catch {}
+        if (showLoader) {
+            document.documentElement.classList.add("site-loading");
+            window.__siteLoaderFallback = window.setTimeout(() => {
+                document.documentElement.classList.remove("site-loading");
+                try { sessionStorage.setItem(loaderKey, "true"); } catch {}
+            }, 45000);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Projektansicht — Lovis Steiger Portfolio." />
     <title>Projekt — Lovis Steiger</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=site-about-sketches-subpage" />
 </head>
 <body class="project-detail-page">
+    <div class="site-preloader" data-site-preloader role="progressbar" aria-label="Website wird geladen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="site-preloader__circle" aria-hidden="true"></span>
+    </div>
     <div class="site-cursor is-hidden" aria-hidden="true"></div>
     <header class="project-nav">
-        <a role="link" tabindex="0" data-destination="info.html">ABOUT ME</a>
+        <div class="about-sketch-switch">
+            <a role="link" tabindex="0" data-destination="info.html">ABOUT ME</a>
+            <div class="about-sketch-choices">
+                <a role="link" tabindex="0" data-destination="sketches.html">SKETCHES</a>
+            </div>
+        </div>
         <div class="project-work-switch">
             <a class="project-work-link" role="link" tabindex="0" data-destination="index.html?view=overview#work">WORK</a>
             <div class="project-work-choices">
@@ -33,8 +53,10 @@
         <section class="project-description" data-project-description aria-label="About this project"></section>
     </main>
 
-    <script src="project.js"></script>
+    <script src="process-data.js?v=process-gallery-images"></script>
+    <script src="project.js?v=process-image-hover-zoom"></script>
     <script src="cursor.js"></script>
     <script src="navigation.js"></script>
+    <script src="preloader.js"></script>
 </body>
 </html>
